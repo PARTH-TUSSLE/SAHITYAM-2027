@@ -14,37 +14,39 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "SAHITYAM 2026 - Where Art and Literature Converge",
+  title: "SAHITYAM 2027 - Coming Soon | Relive SAHITYAM 2026 Highlights",
   description:
-    "Join us for SAHITYAM 2026, a premier literature festival celebrating the confluence of art and literature. Experience workshops, performances, and engaging discussions on February 3, 2026.",
+    "SAHITYAM 2027 is coming soon! Relive the cherished memories, photo galleries, and performances from SAHITYAM 2026 organized by Mind Benders Club.",
   keywords: [
-    "SAHITYAM",
+    "SAHITYAM 2027",
+    "SAHITYAM 2026",
     "literature festival",
+    "Mind Benders Club",
     "art",
     "literature",
-    "2026",
     "cultural event",
-    "workshops",
-    "performances",
+    "highlights",
+    "gallery",
   ],
-  authors: [{ name: "SAHITYAM Team" }],
+  authors: [{ name: "Mind Benders Club" }],
   icons: {
     icon: [{ url: "/sahityamlogo.png" }, { url: "/favicon.ico" }],
     apple: "/sahityamlogo.png",
   },
   openGraph: {
-    title: "SAHITYAM 2026 - Where Art and Literature Converge",
+    title: "SAHITYAM 2027 - Coming Soon | SAHITYAM 2026 Highlights",
     description:
-      "Join us for SAHITYAM 2026, a premier literature festival celebrating the confluence of art and literature.",
+      "SAHITYAM 2027 is coming soon! Explore the photo and video highlights from the grand SAHITYAM 2026 festival.",
     type: "website",
     locale: "en_US",
-    siteName: "SAHITYAM 2026",
+    siteName: "SAHITYAM 2027",
     images: ["/sahityamlogo.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SAHITYAM 2026 - Where Art and Literature Converge",
-    description: "Join us for SAHITYAM 2026, a premier literature festival.",
+    title: "SAHITYAM 2027 - Coming Soon | SAHITYAM 2026 Highlights",
+    description:
+      "SAHITYAM 2027 is coming soon! Explore the photo and video highlights from SAHITYAM 2026.",
     images: ["/sahityamlogo.png"],
   },
   robots: {

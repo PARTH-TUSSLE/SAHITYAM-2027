@@ -21,6 +21,50 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     minimumCacheTTL: 60,
   },
+  async redirects() {
+    return [
+      {
+        source: "/events",
+        destination: "/#highlights",
+        permanent: false,
+      },
+      {
+        source: "/schedule",
+        destination: "/#highlights",
+        permanent: false,
+      },
+      {
+        source: "/gallery",
+        destination: "/#highlights",
+        permanent: false,
+      },
+      {
+        source: "/login",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/register",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/admin",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/profile",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/contact",
+        destination: "/",
+        permanent: false,
+      },
+    ];
+  },
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
