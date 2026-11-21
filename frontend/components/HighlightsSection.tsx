@@ -324,13 +324,13 @@ export default function HighlightsSection() {
           className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
           onClick={() => setSelectedItem(null)}
         >
-          {/* Close Button */}
+          {/* Top-Right Floating Close Button */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               setSelectedItem(null);
             }}
-            className="absolute top-4 right-4 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-all duration-200 hover:scale-110"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-2xl font-black transition-all duration-200 hover:scale-110 border border-white/30 backdrop-blur-md shadow-2xl"
             aria-label="Close Lightbox"
           >
             ✕
@@ -371,6 +371,18 @@ export default function HighlightsSection() {
           >
             {/* Media Display */}
             <div className="relative w-full h-[60vh] sm:h-[72vh] rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+              {/* Corner Close Button */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedItem(null);
+                }}
+                className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center text-lg font-bold border border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-110 shadow-lg"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+
               {selectedItem.type === "video" ? (
                 <video
                   src={selectedItem.src}
@@ -417,18 +429,16 @@ export default function HighlightsSection() {
               </div>
 
               <div className="flex items-center gap-2">
-                <a
-                  href={selectedItem.src}
-                  download
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white rounded-lg text-xs font-bold hover:scale-105 transition-all shadow-md flex items-center gap-1.5"
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedItem(null);
+                  }}
+                  className="px-5 py-2.5 bg-white/20 hover:bg-white/30 text-white rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 hover:scale-105 flex items-center gap-2 border border-white/30 shadow-md"
                 >
-                  <span>View Full Media</span>
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
+                  <span>Close</span>
+                  <span className="text-base font-black leading-none">✕</span>
+                </button>
               </div>
             </div>
           </div>
