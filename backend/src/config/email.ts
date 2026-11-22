@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 // Create email transporter
 const createEmailTransporter = () => {
   // Using Gmail SMTP for sending emails
-  // Emails are sent FROM mindbendersclub01@gmail.com but TO mindbenders@cgcuniversity.org
+  // Emails are sent FROM mindbendersclub01@gmail.com but TO sahitya.society@cgcuniversity.in
   return nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -25,7 +25,7 @@ export const sendContactEmail = async (
 
   const mailOptions = {
     from: process.env.EMAIL_USER,
-    to: "mindbenders@cgcuniversity.org",
+    to: "sahitya.society@cgcuniversity.in",
     subject: `SAHITYAM 2026 - Contact Form: ${subject}`,
     html: `
       <!DOCTYPE html>
@@ -122,7 +122,7 @@ export const sendConfirmationEmail = async (name: string, email: string) => {
             <p style="font-size: 18px; color: #333;">Dear ${name},</p>
             <div class="message">
               <p>Thank you for contacting SAHITYAM 2026! We've received your message and our team will review it shortly.</p>
-              <p>We typically respond within 24-48 hours. If your inquiry is urgent, please feel free to reach out to us directly at mindbenders@cgcuniversity.org.</p>
+              <p>We typically respond within 24-48 hours. If your inquiry is urgent, please feel free to reach out to us directly at sahitya.society@cgcuniversity.in.</p>
               <p style="margin-top: 20px;">We look forward to connecting with you at <strong>SAHITYAM 2026</strong> on <strong>3rd Feb 2026</strong>!</p>
             </div>
             <div style="text-align: center;">
@@ -131,7 +131,7 @@ export const sendConfirmationEmail = async (name: string, email: string) => {
             <div class="footer">
               <p><strong>SAHITYAM 2026</strong></p>
               <p>Where Art and Literature Converge</p>
-              <p style="margin-top: 10px;">📧 mindbenders@cgcuniversity.org</p>
+              <p style="margin-top: 10px;">📧 sahitya.society@cgcuniversity.in</p>
             </div>
           </div>
         </div>

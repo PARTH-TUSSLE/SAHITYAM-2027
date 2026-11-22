@@ -16,19 +16,19 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "SAHITYAM 2027 - Coming Soon | Relive SAHITYAM 2026 Highlights",
   description:
-    "SAHITYAM 2027 is coming soon! Relive the cherished memories, photo galleries, and performances from SAHITYAM 2026 organized by Mind Benders Club.",
+    "SAHITYAM 2027 is coming soon! Relive the cherished memories, photo galleries, and performances from SAHITYAM 2026 organized by Sahitya Society.",
   keywords: [
     "SAHITYAM 2027",
     "SAHITYAM 2026",
     "literature festival",
-    "Mind Benders Club",
+    "Sahitya Society",
     "art",
     "literature",
     "cultural event",
     "highlights",
     "gallery",
   ],
-  authors: [{ name: "Mind Benders Club" }],
+  authors: [{ name: "Sahitya Society" }],
   icons: {
     icon: [{ url: "/sahityamlogo.png" }, { url: "/favicon.ico" }],
     apple: "/sahityamlogo.png",

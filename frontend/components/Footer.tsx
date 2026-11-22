@@ -103,7 +103,7 @@ export default function Footer() {
                   className="text-gray-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  <span>About Mind Benders</span>
+                  <span>About Sahitya Society</span>
                 </a>
               </li>
             </ul>
@@ -115,14 +115,14 @@ export default function Footer() {
               Organized By
             </h3>
             <p className="text-xs sm:text-sm text-gray-300 font-semibold">
-              Mind Benders Club
+              Sahitya Society
             </p>
             <p className="text-xs text-gray-400">
               Literary & Creative Society of CGC University, Mohali.
             </p>
             <div className="text-xs text-gray-400 space-y-1">
               <p>📍 CGC University, Mohali, Punjab</p>
-              <p>✉️ mindbenders@cgcuniversity.org</p>
+              <p>✉️ sahitya.society@cgcuniversity.in</p>
             </div>
           </div>
 
@@ -183,7 +183,7 @@ export default function Footer() {
           </div>
 
           <div className="text-center pt-2 text-gray-500 text-xs">
-            <p>© 2027 SAHITYAM. Mind Benders Club, CGC University Mohali. All rights reserved.</p>
+            <p>© 2027 SAHITYAM. Sahitya Society, CGC University Mohali. All rights reserved.</p>
           </div>
         </div>
       </div>

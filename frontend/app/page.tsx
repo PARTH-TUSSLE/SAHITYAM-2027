@@ -11,7 +11,7 @@ import LiteraryBackground from "@/components/LiteraryBackground";
 export const metadata: Metadata = {
   title: "SAHITYAM 2027 - Coming Soon | Kala aur Sahit ka Sangam",
   description:
-    "SAHITYAM 2027 is coming soon. Relive the highlights, memories, performances, and celebrations from SAHITYAM 2026 organized by Mind Benders Club, CGC University Mohali.",
+    "SAHITYAM 2027 is coming soon. Relive the highlights, memories, performances, and celebrations from SAHITYAM 2026 organized by Sahitya Society, CGC University Mohali.",
   keywords: [
     "SAHITYAM",
     "2027",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "art",
     "literature",
     "cultural fest",
-    "Mind Benders",
+    "Sahitya Society",
     "CGC University Mohali",
   ],
   openGraph: {
@@ -49,7 +49,7 @@ export default function HomePage() {
             {/* Top Organizing Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-purple-200/80 shadow-sm text-purple-900 text-xs sm:text-sm font-semibold mx-auto">
               <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
-              <span>Mind Benders Club • CGC University Mohali</span>
+              <span>Sahitya Society • CGC University Mohali</span>
             </div>
 
             {/* Main SAHITYAM 2027 Heading */}
@@ -126,7 +126,7 @@ export default function HomePage() {
         {/* ================= 2026 HIGHLIGHTS SECTION ================= */}
         <HighlightsSection />
 
-        {/* ================= ABOUT MIND BENDERS SECTION ================= */}
+        {/* ================= ABOUT SAHITYA SOCIETY SECTION ================= */}
         <section id="about" className="relative z-20 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20">
           <div className="max-w-5xl mx-auto">
             <div className="relative group">
@@ -135,21 +135,21 @@ export default function HomePage() {
 
               <div className="relative bg-white/95 backdrop-blur-xl rounded-3xl shadow-xl p-6 sm:p-10 md:p-12 border border-purple-100 ring-1 ring-purple-200/50">
                 <div className="flex flex-col items-center text-center space-y-4 sm:space-y-6">
-                  {/* Club Logo */}
+                  {/* Society Logo */}
                   <div className="w-48 h-28 sm:w-56 sm:h-32 relative rounded-2xl overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 bg-white ring-2 ring-purple-100">
                     <Image
-                      src="/mindbenders.jpg"
-                      alt="Mind Benders Club Logo"
+                      src="/sahitya-society.jpg"
+                      alt="Sahitya Society Logo"
                       fill
                       className="object-contain p-3"
                       priority
                     />
                   </div>
 
-                  {/* Club Name */}
+                  {/* Society Name */}
                   <div>
                     <h3 className="text-2xl sm:text-3xl md:text-4xl font-black bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                      Mind Benders Club
+                      Sahitya Society
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold text-purple-800 mt-1">
                       The Literary & Creative Society • CGC University, Mohali
@@ -159,7 +159,7 @@ export default function HomePage() {
 
                   {/* Description */}
                   <p className="text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl text-gray-700 font-medium px-2">
-                    Mind Benders Club is dedicated to fostering intellectual excellence, creative expression, and confident communication among students. The club actively promotes debate, creative writing, poetry, public speaking, theatre, and quizzes, offering a refined platform for young minds to explore ideas and sharpen perspectives.
+                    Sahitya Society is dedicated to fostering intellectual excellence, creative expression, and confident communication among students. The society actively promotes debate, creative writing, poetry, public speaking, theatre, and quizzes, offering a refined platform for young minds to explore ideas and sharpen perspectives.
                   </p>
 
                   {/* Quick Highlights */}
@@ -178,14 +178,14 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Club Contact */}
+                  {/* Society Contact */}
                   <div className="pt-2 text-xs text-gray-500">
-                    <span>For queries and club associations: </span>
+                    <span>For queries and society associations: </span>
                     <a
-                      href="mailto:mindbenders@cgcuniversity.org"
+                      href="mailto:sahitya.society@cgcuniversity.in"
                       className="text-purple-700 font-semibold hover:underline"
                     >
-                      mindbenders@cgcuniversity.org
+                      sahitya.society@cgcuniversity.in
                     </a>
                   </div>
                 </div>

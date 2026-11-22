@@ -119,7 +119,7 @@ export const sendRegistrationConfirmation = async (
               <p><strong>SAHITYAM 2026</strong></p>
               <p>Where Art and Literature Converge</p>
               <p style="margin-top: 10px;">
-                📧 mindbenders@cgcuniversity.org<br>
+                📧 sahitya.society@cgcuniversity.in<br>
                 🌐 <a href="${process.env.FRONTEND_URL}" style="color: #8b5cf6;">Visit Website</a>
               </p>
               <p style="margin-top: 20px; font-size: 12px;">
@@ -277,7 +277,7 @@ export const sendPaymentVerificationEmail = async (
             
             <div class="footer">
               <p><strong>SAHITYAM 2026</strong></p>
-              <p>📧 mindbenders@cgcuniversity.org</p>
+              <p>📧 sahitya.society@cgcuniversity.in</p>
               <p style="margin-top: 10px;">We're here to help!</p>
             </div>
           </div>
