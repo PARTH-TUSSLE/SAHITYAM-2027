@@ -455,7 +455,7 @@ export default function Contact() {
               </h3>
               <div className="flex gap-5 justify-center">
                 <a
-                  href="https://www.instagram.com/mindbenders.cgc"
+                  href="https://www.instagram.com/sahitya_cgcuniversity"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative w-14 h-14 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:border-purple-400 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-lg hover:shadow-purple-200/50"

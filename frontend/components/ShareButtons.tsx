@@ -28,7 +28,7 @@ export function ShareButtons({
 
   const shareLinks = {
     whatsapp: `https://wa.me/?text=${encodedTitle}%0A%0A${encodedDescription}%0A%0A${encodedUrl}`,
-    instagram: `https://www.instagram.com/mindbenders.cgc`,
+    instagram: `https://www.instagram.com/sahitya_cgcuniversity`,
     telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
     email: `mailto:?subject=${encodedTitle}&body=${encodedDescription}%0A%0A${encodedUrl}`,
   };

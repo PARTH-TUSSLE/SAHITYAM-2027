@@ -38,7 +38,7 @@ export default function Footer() {
             {/* Social Media Icons */}
             <div className="flex gap-2.5 justify-center md:justify-start pt-1">
               <a
-                href="https://www.instagram.com/mindbenders.cgc"
+                href="https://www.instagram.com/sahitya_cgcuniversity"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:via-purple-600 hover:to-indigo-600 flex items-center justify-center transition-all duration-300 hover:scale-110 ring-1 ring-white/10"
@@ -135,12 +135,12 @@ export default function Footer() {
               Follow us on Instagram for upcoming teaser releases, artist line-ups, and early announcements for SAHITYAM 2027.
             </p>
             <a
-              href="https://www.instagram.com/mindbenders.cgc"
+              href="https://www.instagram.com/sahitya_cgcuniversity"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold text-xs hover:scale-105 transition-all shadow-md shadow-purple-500/20"
             >
-              <span>Follow @mindbenders.cgc</span>
+              <span>Follow @sahitya_cgcuniversity</span>
             </a>
           </div>
         </div>
