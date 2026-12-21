@@ -10,7 +10,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Create Prisma Client with error handling and connection pooling
 const createPrismaClient = () => {
-  const prisma = new PrismaClient({
+  const basePrisma = new PrismaClient({
     log:
       process.env.NODE_ENV === "development"
         ? ["query", "error", "warn"]
@@ -19,11 +19,38 @@ const createPrismaClient = () => {
   });
 
   // Add connection lifecycle hooks
-  prisma.$on("error" as never, (e: any) => {
+  basePrisma.$on("error" as never, (e: any) => {
     console.error("Prisma error event:", e);
   });
 
-  return prisma;
+  // Automatically retry transient connection errors (e.g. Neon DB waking from scale-to-zero)
+  return basePrisma.$extends({
+    query: {
+      $allModels: {
+        async $allOperations({ args, query }) {
+          const maxQueryRetries = 5;
+          for (let attempt = 1; attempt <= maxQueryRetries; attempt++) {
+            try {
+              return await query(args);
+            } catch (error: any) {
+              const isConnectionError =
+                error?.code === "P1001" ||
+                error?.code === "P1017" ||
+                error?.message?.includes("Can't reach database server");
+              if (isConnectionError && attempt < maxQueryRetries) {
+                console.warn(
+                  `⚠️ Database connection error (${error.code || "network"}), retrying (${attempt}/${maxQueryRetries})...`
+                );
+                await delay(2000);
+                continue;
+              }
+              throw error;
+            }
+          }
+        },
+      },
+    },
+  }) as unknown as PrismaClient;
 };
 
 export const prisma = globalForPrisma.prisma || createPrismaClient();

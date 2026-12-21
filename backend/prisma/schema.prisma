@@ -8,16 +8,17 @@ datasource db {
 }
 
 model User {
-  id            String         @id @default(cuid())
-  name          String
-  username      String         @unique
-  email         String         @unique
-  password      String
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  role          Role           @default(USER)
-  mobileNumber  String
-  registrations Registration[]
+  id               String            @id @default(cuid())
+  name             String
+  username         String            @unique
+  email            String            @unique
+  password         String
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  role             Role              @default(USER)
+  mobileNumber     String
+  registrations    Registration[]
+  campusAmbassador CampusAmbassador?
 }
 
 model Event {
@@ -35,30 +36,51 @@ model Event {
 }
 
 model Registration {
-  id                   String        @id @default(cuid())
+  id                   String            @id @default(cuid())
   userId               String
   eventId              String
-  createdAt            DateTime      @default(now())
+  createdAt            DateTime          @default(now())
   paymentScreenshotId  String?
   paymentScreenshotUrl String?
-  paymentVerified      Boolean       @default(false)
-  paymentStatus        PaymentStatus @default(PENDING)
+  paymentVerified      Boolean           @default(false)
+  paymentStatus        PaymentStatus     @default(PENDING)
   registrantEmail      String?
   registrantMobile     String?
   registrantName       String?
   transactionId        String?
   rejectionReason      String?
-  isActive             Boolean       @default(true)
+  isActive             Boolean           @default(true)
   college              String?
   state                String?
+  referralCode         String?
+  campusAmbassadorId   String?
   verifiedAt           DateTime?
   verifiedById         String?
   verifiedByName       String?
   verifiedByEmail      String?
-  event                Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event                Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user                 User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campusAmbassador     CampusAmbassador? @relation(fields: [campusAmbassadorId], references: [id], onDelete: SetNull)
 
   @@unique([userId, eventId])
+}
+
+model CampusAmbassador {
+  id                String            @id @default(cuid())
+  userId            String?           @unique
+  name              String
+  email             String            @unique
+  mobileNumber      String
+  college           String
+  referralCode      String            @unique
+  points            Int               @default(0)
+  merchandiseStatus MerchandiseStatus @default(PENDING)
+  merchandiseNotes  String?
+  isActive          Boolean           @default(true)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  user              User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  registrations     Registration[]
 }
 
 enum Role {
@@ -70,4 +92,11 @@ enum PaymentStatus {
   PENDING
   VERIFIED
   REJECTED
+}
+
+enum MerchandiseStatus {
+  PENDING
+  ELIGIBLE
+  DISPATCHED
+  DELIVERED
 }

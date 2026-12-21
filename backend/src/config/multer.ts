@@ -20,7 +20,11 @@ const fileFilter = (
   if (mimetype && extname) {
     return cb(null, true);
   } else {
-    cb(new Error("Only image files are allowed!"));
+    const err = new Error(
+      "Invalid file type. Only JPEG, PNG, GIF, and WebP images are allowed."
+    ) as Error & { statusCode?: number };
+    err.statusCode = 400;
+    cb(err);
   }
 };
 

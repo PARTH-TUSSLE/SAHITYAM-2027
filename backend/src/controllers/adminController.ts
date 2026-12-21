@@ -2,6 +2,10 @@ import { Request, Response } from "express";
 import { deleteFromCloudinary } from "../utils/cloudinaryUpload";
 import prisma from "../lib/prisma";
 import { sendPaymentVerificationEmail } from "../config/registrationEmail";
+import {
+  POINTS_PER_REFERRAL,
+  MERCHANDISE_ELIGIBLE_POINTS,
+} from "./ambassadorController";
 
 export const getAllEventRegistrations = async (
   req: Request,
@@ -179,6 +183,7 @@ export const getAllUsers = async (
         name: true,
         username: true,
         email: true,
+        mobileNumber: true,
         role: true,
         createdAt: true,
         registrations: {
@@ -218,6 +223,7 @@ export const getUserById = async (
         name: true,
         username: true,
         email: true,
+        mobileNumber: true,
         role: true,
         createdAt: true,
         registrations: {
@@ -469,6 +475,29 @@ export const verifyPayment = async (
         },
       },
     });
+
+    // Award points to Campus Ambassador on first-time verification
+    if (
+      registration.campusAmbassadorId &&
+      registration.paymentStatus !== "VERIFIED"
+    ) {
+      const updatedAmb = await prisma.campusAmbassador.update({
+        where: { id: registration.campusAmbassadorId },
+        data: {
+          points: { increment: POINTS_PER_REFERRAL },
+        },
+      });
+
+      if (
+        updatedAmb.merchandiseStatus === "PENDING" &&
+        updatedAmb.points >= MERCHANDISE_ELIGIBLE_POINTS
+      ) {
+        await prisma.campusAmbassador.update({
+          where: { id: updatedAmb.id },
+          data: { merchandiseStatus: "ELIGIBLE" },
+        });
+      }
+    }
 
     // Send verification email
     try {

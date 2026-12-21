@@ -10,6 +10,7 @@ import eventRoutes from "./routes/eventRoutes";
 import registrationRoutes from "./routes/registrationRoutes";
 import adminRoutes from "./routes/adminRoutes";
 import contactRoutes from "./routes/contactRoutes";
+import ambassadorRoutes from "./routes/ambassadorRoutes";
 import { errorHandler } from "./middleware/errorHandler";
 import { apiLimiter } from "./middleware/rateLimiter";
 import {
@@ -77,6 +78,7 @@ app.use("/api/events", eventRoutes);
 app.use("/api/registrations", registrationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/contact", contactRoutes);
+app.use("/api/ambassadors", ambassadorRoutes);
 
 // Health check with database status
 app.get("/api/health", async (req, res) => {

@@ -22,6 +22,7 @@ export const registerWithPayment = async (
       mobileNumber,
       college,
       state,
+      referralCode,
     } = req.body;
     const file = req.file;
 
@@ -83,6 +84,36 @@ export const registerWithPayment = async (
       return;
     }
 
+    // Validate optional campus ambassador referral code
+    let validReferralCode: string | null = null;
+    let campusAmbassadorId: string | null = null;
+    if (referralCode && typeof referralCode === "string" && referralCode.trim()) {
+      const normalizedCode = referralCode.trim().toUpperCase();
+      const ambassador = await prisma.campusAmbassador.findUnique({
+        where: { referralCode: normalizedCode },
+      });
+
+      if (!ambassador || !ambassador.isActive) {
+        res.status(400).json({
+          error: "Invalid or inactive campus ambassador referral code.",
+        });
+        return;
+      }
+
+      if (
+        ambassador.college.trim().toLowerCase() !==
+        college.trim().toLowerCase()
+      ) {
+        res.status(400).json({
+          error: `Referral code ${normalizedCode} belongs to ${ambassador.college}. Please enter the matching college or use a code from your college.`,
+        });
+        return;
+      }
+
+      validReferralCode = ambassador.referralCode;
+      campusAmbassadorId = ambassador.id;
+    }
+
     // Upload image to Cloudinary
     const uploadResult = await uploadToCloudinary(
       file.buffer,
@@ -102,6 +133,8 @@ export const registerWithPayment = async (
         registrantMobile: mobileNumber,
         college,
         state,
+        referralCode: validReferralCode,
+        campusAmbassadorId,
         paymentVerified: false, // Admin will verify later
       },
       include: {
