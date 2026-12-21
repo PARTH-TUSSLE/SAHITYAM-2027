@@ -69,7 +69,7 @@ export function ShareButtons({
     <div className={`relative ${className}`}>
       <button
         onClick={() => setShowDropdown(!showDropdown)}
-        className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-gray-200 hover:border-purple-400 text-gray-700 rounded-xl transition-all duration-300 hover:shadow-md"
+        className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-gray-200 hover:border-aubergine/40 text-gray-700 rounded-xl transition-all duration-300 hover:shadow-md"
       >
         <svg
           className="w-5 h-5"
@@ -189,7 +189,7 @@ export function ShareButtons({
                 onClick={copyToClipboard}
                 className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 rounded-lg transition-colors group border-t border-gray-100 mt-2 pt-3"
               >
-                <div className="w-8 h-8 rounded-lg bg-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-8 h-8 rounded-lg bg-mint text-aubergine flex items-center justify-center group-hover:scale-110 transition-transform">
                   <svg
                     className="w-5 h-5 text-white"
                     fill="none"
@@ -315,11 +315,11 @@ export function ShareButton({
       <button
         ref={buttonRef}
         onClick={() => setShowModal(true)}
-        className="px-3 py-3 hover:bg-white/95 bg-white/85 border-2 border-white/50 hover:border-purple-400 rounded-lg transition-all duration-300 group shadow-md hover:shadow-lg flex items-center justify-center min-h-[42px]"
+        className="px-3 py-3 hover:bg-white/95 bg-white/85 border-2 border-white/50 hover:border-aubergine/40 rounded-lg transition-all duration-300 group shadow-md hover:shadow-lg flex items-center justify-center min-h-[42px]"
         title="Share event"
       >
         <svg
-          className="w-4 h-4 text-gray-700 group-hover:text-purple-600 transition-colors flex-shrink-0"
+          className="w-4 h-4 text-gray-700 group-hover:text-aubergine transition-colors flex-shrink-0"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -376,7 +376,7 @@ export function ShareButton({
               }}
             >
               <div
-                className="bg-white/98 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.25)] w-[260px] xs:w-[280px] sm:w-[300px] animate-in fade-in zoom-in-95 duration-200 border border-purple-200/50 max-h-[400px] sm:max-h-[500px] overflow-hidden"
+                className="bg-white/98 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.25)] w-[260px] xs:w-[280px] sm:w-[300px] animate-in fade-in zoom-in-95 duration-200 border border-aubergine/15 max-h-[400px] sm:max-h-[500px] overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Header - Compact */}
@@ -532,7 +532,7 @@ export function ShareButton({
                   {/* Copy Link */}
                   <button
                     onClick={copyToClipboard}
-                    className="w-full flex items-center gap-2 sm:gap-2.5 px-2.5 py-2 sm:px-3 sm:py-2.5 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-lg transition-all duration-200 group border-t border-gray-200 mt-1.5 sm:mt-2 pt-2.5 sm:pt-3 hover:border-purple-200"
+                    className="w-full flex items-center gap-2 sm:gap-2.5 px-2.5 py-2 sm:px-3 sm:py-2.5 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-lg transition-all duration-200 group border-t border-gray-200 mt-1.5 sm:mt-2 pt-2.5 sm:pt-3 hover:border-aubergine/20"
                   >
                     <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform shadow-md shadow-purple-600/20">
                       <svg

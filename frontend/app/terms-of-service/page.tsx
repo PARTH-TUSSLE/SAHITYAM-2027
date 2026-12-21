@@ -17,7 +17,7 @@ function TermsOfService() {
             <div className="text-center mb-8 sm:mb-10 md:mb-16">
               <h1
                 className="text-3xl sm:text-4xl md:text-5xl 
-              mt-4 lg:text-6xl font-black text-gray-900 mb-3 sm:mb-4 md:mb-6 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent"
+              mt-4 lg:text-6xl font-black text-gray-900 mb-3 sm:mb-4 md:mb-6 text-aubergine"
               >
                 Terms of Service
               </h1>
@@ -27,12 +27,12 @@ function TermsOfService() {
             </div>
 
             {/* Content */}
-            <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl border border-purple-200/50">
+            <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl border border-aubergine/15">
               <div className="space-y-6 sm:space-y-8 text-gray-700">
                 {/* Acceptance */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       1
                     </span>
                     Acceptance of Terms
@@ -48,7 +48,7 @@ function TermsOfService() {
                 {/* Registration */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       2
                     </span>
                     Event Registration
@@ -76,7 +76,7 @@ function TermsOfService() {
                 {/* Payment Terms */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       3
                     </span>
                     Payment Terms
@@ -107,7 +107,7 @@ function TermsOfService() {
                 {/* Event Participation */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       4
                     </span>
                     Event Participation Rules
@@ -141,7 +141,7 @@ function TermsOfService() {
                 {/* Cancellation Policy */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       5
                     </span>
                     Cancellation and Refund Policy
@@ -171,7 +171,7 @@ function TermsOfService() {
                 {/* Intellectual Property */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       6
                     </span>
                     Intellectual Property
@@ -189,7 +189,7 @@ function TermsOfService() {
                 {/* Photography and Recording */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       7
                     </span>
                     Photography and Recording
@@ -206,7 +206,7 @@ function TermsOfService() {
                 {/* Liability */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       8
                     </span>
                     Limitation of Liability
@@ -223,7 +223,7 @@ function TermsOfService() {
                 {/* Changes to Terms */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       9
                     </span>
                     Changes to Terms
@@ -239,7 +239,7 @@ function TermsOfService() {
                 {/* Contact */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       10
                     </span>
                     Contact Us
@@ -248,7 +248,7 @@ function TermsOfService() {
                     If you have any questions about these Terms of Service,
                     please contact us at:
                   </p>
-                  <div className="mt-3 sm:mt-4 ml-0 sm:ml-13 p-4 sm:p-5 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200/50">
+                  <div className="mt-3 sm:mt-4 ml-0 sm:ml-13 p-4 sm:p-5 bg-buttercream-soft rounded-xl border border-aubergine/15">
                     <p className="text-sm sm:text-base">
                       <strong>Email:</strong> sahitya.society@cgcuniversity.in
                     </p>

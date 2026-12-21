@@ -32,7 +32,7 @@ export default function GateAnimation() {
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1.5, opacity: 0.3 }}
         transition={{ duration: 2, ease: "easeOut" }}
-        className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500 rounded-full blur-3xl"
+        className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-buttercream-soft0 rounded-full blur-3xl"
       />
 
       {/* Left Gate - Ornate */}
@@ -166,7 +166,7 @@ export default function GateAnimation() {
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
             className="absolute inset-0"
           >
-            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-2 h-2 md:w-3 md:h-3 bg-purple-400 rounded-full" />
+            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-2 h-2 md:w-3 md:h-3 bg-mint rounded-full" />
           </motion.div>
         </div>
 
@@ -185,13 +185,13 @@ export default function GateAnimation() {
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.2 }}
           transition={{ duration: 1.5, delay: 0.5 }}
-          className="absolute w-48 h-48 md:w-72 md:h-72 rounded-full border md:border-2 border-purple-400"
+          className="absolute w-48 h-48 md:w-72 md:h-72 rounded-full border md:border-2 border-aubergine/40"
         />
         <motion.div
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.1 }}
           transition={{ duration: 1.8, delay: 0.7 }}
-          className="absolute w-64 h-64 md:w-96 md:h-96 rounded-full border border-purple-300"
+          className="absolute w-64 h-64 md:w-96 md:h-96 rounded-full border border-aubergine/30"
         />
       </div>
 

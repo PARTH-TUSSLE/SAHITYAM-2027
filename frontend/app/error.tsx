@@ -46,13 +46,13 @@ export default function Error({
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={reset}
-            className="px-8 py-4 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-purple-500/40 hover:shadow-xl hover:shadow-purple-600/50 transition-all duration-300 hover:scale-105"
+            className="px-8 py-4 bg-mint hover:bg-mint-hover text-aubergine font-bold rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all duration-300 hover:scale-105"
           >
             Try Again
           </button>
           <Link
             href="/"
-            className="px-8 py-4 bg-white text-gray-900 font-bold rounded-xl border-2 border-gray-300 hover:border-purple-400 transition-all duration-300 hover:scale-105 inline-block"
+            className="px-8 py-4 bg-white text-gray-900 font-bold rounded-xl border-2 border-gray-300 hover:border-aubergine/40 transition-all duration-300 hover:scale-105 inline-block"
           >
             Go Home
           </Link>
@@ -62,7 +62,7 @@ export default function Error({
         <div className="mt-12">
           <p className="text-gray-500 text-sm">
             If this problem persists, please{" "}
-            <Link href="/contact" className="text-purple-600 hover:text-purple-700 underline">
+            <Link href="/contact" className="text-aubergine hover:text-aubergine underline">
               contact us
             </Link>
           </p>
@@ -72,8 +72,8 @@ export default function Error({
       {/* Background decoration */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-64 h-64 bg-red-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute top-40 right-10 w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-20 left-1/2 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+        <div className="absolute top-40 right-10 w-64 h-64 bg-mint/25 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-20 left-1/2 w-64 h-64 bg-aubergine/15 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
       </div>
     </div>
   );

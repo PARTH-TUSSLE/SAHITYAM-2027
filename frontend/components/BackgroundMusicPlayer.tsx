@@ -165,7 +165,7 @@ export default function BackgroundMusicPlayer() {
 
           {/* Modal */}
           <div
-            className="relative bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50 rounded-xl sm:rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 z-10 border-2 border-purple-200 max-h-[90vh] overflow-y-auto"
+            className="relative bg-buttercream rounded-xl sm:rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 z-10 border-2 border-aubergine/15 max-h-[90vh] overflow-y-auto"
             style={{
               animation:
                 "modalSlideIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
@@ -174,7 +174,7 @@ export default function BackgroundMusicPlayer() {
             {/* Musical Note Icon */}
             <div className="flex justify-center mb-4 sm:mb-6">
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 rounded-full blur-xl opacity-60 animate-pulse"></div>
+                <div className="absolute inset-0 bg-mint/40 rounded-full blur-xl opacity-60 animate-pulse"></div>
                 <div
                   className="relative text-5xl sm:text-6xl animate-bounce"
                   style={{ animationDuration: "2s" }}
@@ -185,7 +185,7 @@ export default function BackgroundMusicPlayer() {
             </div>
 
             {/* Title */}
-            <h2 className="text-xl sm:text-2xl font-black text-center text-gray-800 mb-3 sm:mb-4 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 bg-clip-text text-transparent px-2">
+            <h2 className="text-xl sm:text-2xl font-black text-center text-aubergine mb-3 sm:mb-4 px-2">
               Enhance Your Experience
             </h2>
 
@@ -208,7 +208,7 @@ export default function BackgroundMusicPlayer() {
               </button>
               <button
                 onClick={handleAcceptMusic}
-                className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-600 hover:via-purple-700 hover:to-indigo-700 text-white font-semibold rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/40 text-sm sm:text-base"
+                className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 bg-mint hover:bg-mint-hover text-aubergine font-bold rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-mint/30 text-sm sm:text-base"
               >
                 Yes, Play Music ♪
               </button>
@@ -243,27 +243,27 @@ export default function BackgroundMusicPlayer() {
       {/* Floating Music Control Button - Smaller and more in corner */}
       <button
         onClick={toggleMusic}
-        className="fixed bottom-4 right-4 z-50 w-11 h-11 sm:w-12 sm:h-12 bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500 hover:from-pink-600 hover:via-purple-600 hover:to-indigo-600 rounded-full shadow-xl hover:shadow-purple-500/50 transition-all duration-300 flex items-center justify-center group hover:scale-110 active:scale-95"
+        className="fixed bottom-4 right-4 z-50 w-11 h-11 sm:w-12 sm:h-12 bg-mint hover:bg-mint-hover rounded-full shadow-xl shadow-mint/30 transition-all duration-300 flex items-center justify-center group hover:scale-110 active:scale-95"
         aria-label={isPlaying ? "Pause music" : "Play music"}
       >
         {/* Pulsing Ring Animation */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-pink-400 via-purple-400 to-indigo-400 animate-ping opacity-30"></div>
+        <div className="absolute inset-0 rounded-full bg-mint animate-ping opacity-30"></div>
 
         {/* Icon */}
         <div className="relative z-10">
           {isPlaying ? (
             // Pause Icon with animated bars
             <div className="flex gap-0.5 items-center justify-center">
-              <div className="w-0.5 h-4 bg-white rounded-full animate-pulse"></div>
+              <div className="w-0.5 h-4 bg-aubergine rounded-full animate-pulse"></div>
               <div
-                className="w-0.5 h-4 bg-white rounded-full animate-pulse"
+                className="w-0.5 h-4 bg-aubergine rounded-full animate-pulse"
                 style={{ animationDelay: "0.2s" }}
               ></div>
             </div>
           ) : (
             // Play Icon
             <svg
-              className="w-5 h-5 text-white ml-0.5"
+              className="w-5 h-5 text-aubergine ml-0.5"
               fill="currentColor"
               viewBox="0 0 24 24"
             >

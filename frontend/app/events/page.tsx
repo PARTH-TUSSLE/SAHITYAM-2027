@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import ChromaCard from "../../components/ChromaCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -46,6 +47,7 @@ function Events() {
   const [selectedEventForPayment, setSelectedEventForPayment] =
     useState<Event | null>(null);
   const { isAuthenticated, user } = useAuth();
+  const router = useRouter();
   const [successModal, setSuccessModal] = useState<{
     isOpen: boolean;
     title: string;
@@ -129,6 +131,10 @@ function Events() {
   }, [isAuthenticated]);
 
   const handleRegister = async (eventId: string) => {
+    if (!isAuthenticated) {
+      router.push("/login");
+      return;
+    }
     // Find the event
     const event = events.find((e) => e.id === eventId);
     if (event) {
@@ -152,6 +158,9 @@ function Events() {
       formData.append("college", paymentData.college);
       formData.append("state", paymentData.state);
       formData.append("transactionId", paymentData.transactionId);
+      if (paymentData.referralCode) {
+        formData.append("referralCode", paymentData.referralCode);
+      }
       if (paymentData.paymentScreenshot) {
         formData.append("paymentScreenshot", paymentData.paymentScreenshot);
       }
@@ -424,41 +433,11 @@ function Events() {
               <h1 className="text-5xl md:text-6xl font-black text-gray-900 mb-4">
                 Our Events
               </h1>
-              <div className="h-2 w-32 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 rounded-full mx-auto mb-6 shadow-md shadow-purple-300/50"></div>
+              <div className="h-2 w-32 bg-mint rounded-full mx-auto mb-6 shadow-md shadow-aubergine/15"></div>
               <p className="text-xl text-gray-700 max-w-2xl mx-auto">
                 Experience the convergence of art and literature through our
                 diverse events
               </p>
-            </div>
-
-            {/* Registration Closed Banner */}
-            <div className="mb-12 px-2 sm:px-4">
-              <div className="relative bg-gradient-to-br from-red-50 via-orange-50 to-red-50 rounded-2xl p-6 sm:p-8 border-2 border-red-300/60 shadow-lg ring-2 ring-red-200/40">
-                {/* Decorative corners */}
-                <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-red-400/50 rounded-tl-xl"></div>
-                <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-red-400/50 rounded-tr-xl"></div>
-                <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-red-400/50 rounded-bl-xl"></div>
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-red-400/50 rounded-br-xl"></div>
-
-                <div className="text-center space-y-3">
-                  {/* Icon */}
-                  <div className="flex justify-center mb-4">
-                    <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
-                      <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Message */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-red-700">
-                    Online Registrations are Closed
-                  </h3>
-                  <p className="text-base sm:text-lg text-gray-700 max-w-xl mx-auto">
-                    For registering to any event contact - <span className="font-bold text-red-600">Mr. Sahil Bhandari (93172 98539)</span>
-                  </p>
-                </div>
-              </div>
             </div>
 
             {/* Events Grid */}
@@ -468,7 +447,7 @@ function Events() {
               </div>
             ) : error ? (
               <div className="text-center py-20">
-                <div className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 text-purple-600 rounded-lg p-6 max-w-md mx-auto ring-1 ring-purple-100/50">
+                <div className="bg-buttercream-soft border border-aubergine/20 text-aubergine rounded-lg p-6 max-w-md mx-auto ring-1 ring-aubergine/10">
                   <svg
                     className="w-12 h-12 mx-auto mb-4"
                     fill="none"
@@ -488,7 +467,7 @@ function Events() {
                   <p className="text-sm">{error}</p>
                   <button
                     onClick={() => window.location.reload()}
-                    className="mt-4 px-6 py-2 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white rounded-lg hover:shadow-lg hover:shadow-purple-500/40 transition-all hover:scale-105"
+                    className="mt-4 px-6 py-2 bg-mint hover:bg-mint-hover text-aubergine rounded-lg hover:shadow-lg hover:shadow-mint/30 transition-all hover:scale-105"
                   >
                     Retry
                   </button>

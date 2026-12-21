@@ -48,9 +48,9 @@ const PremiumSpinner: React.FC<PremiumSpinnerProps> = ({
               x2="100%"
               y2="100%"
             >
-              <stop offset="0%" stopColor="#a855f7" />
-              <stop offset="50%" stopColor="#ec4899" />
-              <stop offset="100%" stopColor="#fb923c" />
+              <stop offset="0%" stopColor="var(--color-aubergine)" />
+              <stop offset="60%" stopColor="var(--color-mint)" />
+              <stop offset="100%" stopColor="var(--color-aubergine)" />
             </linearGradient>
           </defs>
         </svg>
@@ -84,9 +84,9 @@ const PremiumSpinner: React.FC<PremiumSpinnerProps> = ({
         />
         <defs>
           <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#a855f7" />
-            <stop offset="50%" stopColor="#ec4899" />
-            <stop offset="100%" stopColor="#fb923c" />
+            <stop offset="0%" stopColor="var(--color-aubergine)" />
+            <stop offset="60%" stopColor="var(--color-mint)" />
+            <stop offset="100%" stopColor="var(--color-aubergine)" />
           </linearGradient>
         </defs>
       </svg>

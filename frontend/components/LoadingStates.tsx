@@ -171,7 +171,7 @@ export function Spinner({
 // Full page loader
 export function PageLoader() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 flex items-center justify-center">
+    <div className="min-h-screen bg-buttercream flex items-center justify-center">
       <div className="text-center">
         <Spinner size="lg" className="mx-auto mb-4" />
         <p className="text-gray-600 text-lg">Loading...</p>

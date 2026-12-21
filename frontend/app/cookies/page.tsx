@@ -17,7 +17,7 @@ function CookiesPolicy() {
             <div className="text-center mb-8 sm:mb-10 md:mb-16">
               <h1
                 className="text-3xl sm:text-4xl 
-              mt-4 md:text-5xl lg:text-6xl font-black text-gray-900 mb-3 sm:mb-4 md:mb-6 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent"
+              mt-4 md:text-5xl lg:text-6xl font-black text-gray-900 mb-3 sm:mb-4 md:mb-6 text-aubergine"
               >
                 Cookies Policy
               </h1>
@@ -27,12 +27,12 @@ function CookiesPolicy() {
             </div>
 
             {/* Content */}
-            <div className="bg-white/98 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl border border-purple-200/50">
+            <div className="bg-white/98 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl border border-aubergine/15">
               <div className="space-y-6 sm:space-y-8 text-gray-700">
                 {/* What Are Cookies */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       1
                     </span>
                     What Are Cookies?
@@ -49,14 +49,14 @@ function CookiesPolicy() {
                 {/* Types of Cookies */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       2
                     </span>
                     Types of Cookies We Use
                   </h2>
                   <div className="space-y-4 sm:space-y-5 ml-0 sm:ml-13">
                     {/* Essential Cookies */}
-                    <div className="p-4 sm:p-5 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200/50">
+                    <div className="p-4 sm:p-5 bg-buttercream-soft rounded-xl border border-aubergine/15">
                       <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
                         <span className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-indigo-600 flex items-center justify-center text-white text-xs font-black">
                           A
@@ -76,7 +76,7 @@ function CookiesPolicy() {
                     </div>
 
                     {/* Functional Cookies */}
-                    <div className="p-4 sm:p-5 bg-gradient-to-r from-pink-50 to-purple-50 rounded-xl border border-pink-200/50">
+                    <div className="p-4 sm:p-5 bg-buttercream-soft rounded-xl border border-aubergine/20/50">
                       <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
                         <span className="w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 flex items-center justify-center text-white text-xs font-black">
                           B
@@ -95,7 +95,7 @@ function CookiesPolicy() {
                     </div>
 
                     {/* Analytics Cookies */}
-                    <div className="p-4 sm:p-5 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl border border-purple-200/50">
+                    <div className="p-4 sm:p-5 bg-buttercream-soft rounded-xl border border-aubergine/15">
                       <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
                         <span className="w-6 h-6 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-black">
                           C
@@ -115,7 +115,7 @@ function CookiesPolicy() {
                     </div>
 
                     {/* Marketing Cookies */}
-                    <div className="p-4 sm:p-5 bg-gradient-to-r from-pink-50 to-orange-50 rounded-xl border border-pink-200/50">
+                    <div className="p-4 sm:p-5 bg-buttercream-soft rounded-xl border border-aubergine/20/50">
                       <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
                         <span className="w-6 h-6 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 flex items-center justify-center text-white text-xs font-black">
                           D
@@ -138,7 +138,7 @@ function CookiesPolicy() {
                 {/* Third-Party Cookies */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       3
                     </span>
                     Third-Party Cookies
@@ -159,7 +159,7 @@ function CookiesPolicy() {
                 {/* Managing Cookies */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       4
                     </span>
                     How to Manage Cookies
@@ -200,7 +200,7 @@ function CookiesPolicy() {
                             Google Analytics:{" "}
                             <a
                               href="https://tools.google.com/dlpage/gaoptout"
-                              className="text-purple-600 hover:text-pink-600 underline"
+                              className="text-aubergine hover:text-aubergine underline"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -211,7 +211,7 @@ function CookiesPolicy() {
                             Digital Advertising Alliance:{" "}
                             <a
                               href="http://optout.aboutads.info/"
-                              className="text-purple-600 hover:text-pink-600 underline"
+                              className="text-aubergine hover:text-aubergine underline"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -227,7 +227,7 @@ function CookiesPolicy() {
                 {/* Impact of Disabling */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       5
                     </span>
                     Impact of Disabling Cookies
@@ -250,7 +250,7 @@ function CookiesPolicy() {
                 {/* Updates */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       6
                     </span>
                     Updates to This Policy
@@ -266,7 +266,7 @@ function CookiesPolicy() {
                 {/* Contact */}
                 <section>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
-                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white text-sm sm:text-base font-black">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-mint text-aubergine flex items-center justify-center text-sm sm:text-base font-black">
                       7
                     </span>
                     Contact Us
@@ -275,7 +275,7 @@ function CookiesPolicy() {
                     If you have any questions about our use of cookies, please
                     contact us at:
                   </p>
-                  <div className="mt-3 sm:mt-4 ml-0 sm:ml-13 p-4 sm:p-5 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200/50">
+                  <div className="mt-3 sm:mt-4 ml-0 sm:ml-13 p-4 sm:p-5 bg-buttercream-soft rounded-xl border border-aubergine/15">
                     <p className="text-sm sm:text-base">
                       <strong>Email:</strong> sahitya.society@cgcuniversity.in
                     </p>

@@ -33,7 +33,7 @@ const LiteraryBackground = () => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-rose-50/80 via-purple-50/60 to-amber-50/80"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-buttercream/85 via-buttercream-soft/65 to-buttercream/85"></div>
 
       {/* Floating Book Pages */}
       {[...Array(bookPageCount)].map((_, i) => (
@@ -48,7 +48,7 @@ const LiteraryBackground = () => {
           }}
         >
           <svg
-            className="w-8 h-10 text-purple-400/40"
+            className="w-8 h-10 text-aubergine/20"
             fill="currentColor"
             viewBox="0 0 24 24"
           >
@@ -66,7 +66,7 @@ const LiteraryBackground = () => {
             left: `${(i * 12 + 5) % 95}%`,
             top: `${(i * 15) % 80}%`,
             animationDelay: `${i * 1.5}s`,
-            color: `rgba(${139 + i * 10}, ${92 - i * 5}, ${246 - i * 15}, 0.2)`,
+            color: "rgba(36, 17, 46, 0.14)",
           }}
         >
           {symbol}
@@ -82,10 +82,7 @@ const LiteraryBackground = () => {
             left: `${(i * 8 + 10) % 90}%`,
             top: `${(i * 11 + 5) % 85}%`,
             animationDelay: `${i * 0.8}s`,
-            background: "linear-gradient(135deg, #8b5cf6, #ec4899)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
+            color: "var(--color-aubergine)",
           }}
         >
           {letter}
@@ -94,7 +91,7 @@ const LiteraryBackground = () => {
 
       {/* Ornate Corner Decorations */}
       <div className="absolute top-0 left-0 w-64 h-64 opacity-20">
-        <svg viewBox="0 0 200 200" className="w-full h-full text-purple-400">
+        <svg viewBox="0 0 200 200" className="w-full h-full text-aubergine/30">
           <path
             d="M0,0 Q50,0 50,50 L0,50 Z"
             fill="currentColor"
@@ -107,7 +104,7 @@ const LiteraryBackground = () => {
       </div>
 
       <div className="absolute bottom-0 right-0 w-64 h-64 opacity-20 rotate-180">
-        <svg viewBox="0 0 200 200" className="w-full h-full text-pink-400">
+        <svg viewBox="0 0 200 200" className="w-full h-full text-aubergine/30">
           <path
             d="M0,0 Q50,0 50,50 L0,50 Z"
             fill="currentColor"
@@ -122,7 +119,7 @@ const LiteraryBackground = () => {
       {/* Quill Pen Animation */}
       <div className="absolute top-1/4 right-1/4 opacity-20 animate-quill-write">
         <svg
-          className="w-16 h-16 text-indigo-500"
+          className="w-16 h-16 text-aubergine/30"
           fill="currentColor"
           viewBox="0 0 24 24"
         >
@@ -134,7 +131,7 @@ const LiteraryBackground = () => {
       {[...Array(isMobile ? 3 : 5)].map((_, i) => (
         <div
           key={`ink-${i}`}
-          className="absolute rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 animate-ink-drop"
+          className="absolute rounded-full bg-aubergine/10 animate-ink-drop"
           style={{
             width: `${20 + i * 8}px`,
             height: `${20 + i * 8}px`,
@@ -150,20 +147,20 @@ const LiteraryBackground = () => {
 
       {/* Literary Quote Decorations */}
       <div className="absolute top-1/3 left-10 opacity-20 animate-feather-float">
-        <div className="text-4xl font-serif text-purple-600 italic">❝</div>
+        <div className="text-4xl font-serif text-aubergine italic">❝</div>
       </div>
 
       <div
         className="absolute bottom-1/3 right-10 opacity-20 animate-feather-float"
         style={{ animationDelay: "2s" }}
       >
-        <div className="text-4xl font-serif text-pink-600 italic">❞</div>
+        <div className="text-4xl font-serif text-aubergine italic">❞</div>
       </div>
 
       {/* Book Stack Decoration */}
       <div className="absolute bottom-20 left-10 opacity-15 animate-book-stack">
         <svg
-          className="w-20 h-20 text-amber-600"
+          className="w-20 h-20 text-aubergine"
           fill="currentColor"
           viewBox="0 0 24 24"
         >
@@ -175,7 +172,7 @@ const LiteraryBackground = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-5">
         <svg
           viewBox="0 0 200 200"
-          className="w-full h-full text-purple-500 animate-mandala-spin"
+          className="w-full h-full text-aubergine animate-mandala-spin"
         >
           <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="0.5" />
           <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeWidth="0.5" />

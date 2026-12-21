@@ -132,7 +132,7 @@ export default function Contact() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-3 sm:mb-4">
               Get In Touch
             </h1>
-            <div className="h-1 sm:h-1.5 w-20 sm:w-24 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 rounded-full mx-auto mb-4 sm:mb-6 shadow-lg shadow-purple-300/50"></div>
+            <div className="h-1 sm:h-1.5 w-20 sm:w-24 bg-mint rounded-full mx-auto mb-4 sm:mb-6 shadow-lg shadow-aubergine/15"></div>
             <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed px-2">
               Have questions about SAHITYAM 2026? We'd love to hear from you.
               Send us a message and we'll respond as soon as possible.
@@ -143,9 +143,9 @@ export default function Contact() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-8 sm:mb-10">
             {/* Email Card */}
             <div className="group relative h-full">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-400 via-pink-400 to-purple-500 rounded-xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-              <div className="relative bg-white rounded-xl p-5 border border-gray-200 hover:border-purple-300 transition-all duration-300 hover:shadow-lg text-center h-full flex flex-col justify-center">
-                <div className="w-14 h-14 bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-purple-300/50 group-hover:shadow-lg transition-all duration-300">
+              <div className="absolute inset-0 bg-aubergine/15 rounded-xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+              <div className="relative bg-white rounded-xl p-5 border border-gray-200 hover:border-aubergine/30 transition-all duration-300 hover:shadow-lg text-center h-full flex flex-col justify-center">
+                <div className="w-14 h-14 bg-aubergine rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-aubergine/15 group-hover:shadow-lg transition-all duration-300">
                   <svg
                     className="w-7 h-7 text-white"
                     fill="none"
@@ -161,7 +161,7 @@ export default function Contact() {
                   </svg>
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">Email</h3>
-                <span className="text-purple-600 font-semibold text-sm break-words cursor-default select-all">
+                <span className="text-aubergine font-semibold text-sm break-words cursor-default select-all">
                   sahityam@cgcuniversity.in
                 </span>
               </div>
@@ -169,9 +169,9 @@ export default function Contact() {
 
             {/* Phone Card */}
             <div className="group relative h-full">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-400 via-pink-400 to-purple-500 rounded-xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-              <div className="relative bg-white rounded-xl p-5 border border-gray-200 hover:border-purple-300 transition-all duration-300 hover:shadow-lg text-center h-full flex flex-col justify-center">
-                <div className="w-14 h-14 bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-purple-300/50 group-hover:shadow-lg transition-all duration-300">
+              <div className="absolute inset-0 bg-aubergine/15 rounded-xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+              <div className="relative bg-white rounded-xl p-5 border border-gray-200 hover:border-aubergine/30 transition-all duration-300 hover:shadow-lg text-center h-full flex flex-col justify-center">
+                <div className="w-14 h-14 bg-aubergine rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-aubergine/15 group-hover:shadow-lg transition-all duration-300">
                   <svg
                     className="w-7 h-7 text-white"
                     fill="none"
@@ -189,7 +189,7 @@ export default function Contact() {
                 <h3 className="text-lg font-bold text-gray-900 mb-2">Phone</h3>
                 <a
                   href="tel:+917681951539"
-                  className="text-purple-600 hover:text-purple-700 font-semibold text-sm transition-colors"
+                  className="text-aubergine hover:text-aubergine font-semibold text-sm transition-colors"
                 >
                   +91 7681951539
                 </a>
@@ -203,8 +203,8 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="group relative sm:col-span-2 lg:col-span-1 h-full block"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-400 via-pink-400 to-purple-500 rounded-xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-              <div className="relative rounded-xl overflow-hidden border border-gray-200 hover:border-purple-300 transition-all duration-300 hover:shadow-lg h-full">
+              <div className="absolute inset-0 bg-aubergine/15 rounded-xl blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+              <div className="relative rounded-xl overflow-hidden border border-gray-200 hover:border-aubergine/30 transition-all duration-300 hover:shadow-lg h-full">
                 {/* Map Background - Visible */}
                 <div className="absolute inset-0 pointer-events-none z-0">
                   <iframe
@@ -219,7 +219,7 @@ export default function Contact() {
                 </div>
                 {/* Content Overlay - Semi-transparent */}
                 <div className="relative z-10 bg-white/20 backdrop-blur-sm p-5 text-center h-full flex flex-col justify-center transition-all duration-300 group-hover:bg-white/15">
-                  <div className="w-14 h-14 bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-purple-300/50 group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
+                  <div className="w-14 h-14 bg-aubergine rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-aubergine/15 group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
                     <svg
                       className="w-7 h-7 text-white"
                       fill="none"
@@ -246,7 +246,7 @@ export default function Contact() {
                   <p className="text-gray-700 font-semibold text-sm mb-2">
                     CGC University, Mohali
                   </p>
-                  <span className="flex items-center justify-center gap-1 text-xs text-purple-600 group-hover:text-purple-700 font-medium underline transition-colors">
+                  <span className="flex items-center justify-center gap-1 text-xs text-aubergine group-hover:text-aubergine font-medium underline transition-colors">
                     <svg
                       className="w-3 h-3"
                       fill="none"
@@ -270,7 +270,7 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="max-w-3xl mx-auto">
             {isAuthenticated && user && (
-              <div className="mb-3 sm:mb-4 p-3 sm:p-4 bg-purple-50 border border-purple-200 rounded-lg sm:rounded-xl text-xs sm:text-sm text-purple-800">
+              <div className="mb-3 sm:mb-4 p-3 sm:p-4 bg-buttercream-soft border border-aubergine/20 rounded-lg sm:rounded-xl text-xs sm:text-sm text-aubergine">
                 <p className="flex items-center gap-1.5 sm:gap-2">
                   <svg
                     className="w-4 h-4 sm:w-5 sm:h-5"
@@ -311,7 +311,7 @@ export default function Contact() {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-purple-400 focus:bg-white outline-none transition-all duration-300 text-sm sm:text-base"
+                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-aubergine/40 focus:bg-white outline-none transition-all duration-300 text-sm sm:text-base"
                     placeholder="John Doe"
                     required
                   />
@@ -329,7 +329,7 @@ export default function Contact() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-purple-400 focus:bg-white outline-none transition-all duration-300 text-sm sm:text-base"
+                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-aubergine/40 focus:bg-white outline-none transition-all duration-300 text-sm sm:text-base"
                     placeholder="john@example.com"
                     required
                   />
@@ -350,7 +350,7 @@ export default function Contact() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-purple-400 focus:bg-white outline-none transition-all duration-300 text-sm sm:text-base"
+                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-aubergine/40 focus:bg-white outline-none transition-all duration-300 text-sm sm:text-base"
                     placeholder="+91 123 456 7890"
                   />
                 </div>
@@ -387,7 +387,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   rows={6}
-                  className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-purple-400 focus:bg-white outline-none transition-all duration-300 resize-none ring-1 ring-transparent focus:ring-purple-200/50 text-sm sm:text-base"
+                  className="w-full px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-lg sm:rounded-xl bg-gray-50 border-2 border-gray-200 focus:border-aubergine/40 focus:bg-white outline-none transition-all duration-300 resize-none ring-1 ring-transparent focus:ring-aubergine/15 text-sm sm:text-base"
                   placeholder="Tell us more about your inquiry..."
                   required
                 ></textarea>
@@ -396,7 +396,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group relative w-full md:w-auto px-8 py-3 md:px-10 md:py-3.5 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold text-sm md:text-base rounded-xl shadow-lg shadow-purple-500/40 hover:shadow-xl hover:shadow-purple-600/50 transition-all duration-300 hover:scale-[1.02] overflow-hidden ring-1 ring-white/20 ${
+                className={`group relative w-full md:w-auto px-8 py-3 md:px-10 md:py-3.5 bg-mint hover:bg-mint-hover text-aubergine font-bold text-sm md:text-base rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all duration-300 hover:scale-[1.02] overflow-hidden ring-1 ring-white/20 ${
                   isSubmitting ? "opacity-70 cursor-not-allowed" : ""
                 }`}
               >
@@ -458,7 +458,7 @@ export default function Contact() {
                   href="https://www.instagram.com/sahitya_cgcuniversity"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative w-14 h-14 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:border-purple-400 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-lg hover:shadow-purple-200/50"
+                  className="group relative w-14 h-14 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:border-aubergine/40 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-lg hover:shadow-aubergine/10"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-pink-500 via-purple-500 to-orange-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <svg

@@ -246,10 +246,10 @@ const mainAttractions: { [key: string]: MainAttraction } = {
 };
 
 const categoryColors = {
-  cultural: "from-pink-500 via-purple-600 to-indigo-600",
-  literary: "from-pink-500 via-purple-600 to-indigo-600",
-  workshop: "from-yellow-500 to-amber-500",
-  competition: "from-pink-500 via-purple-600 to-indigo-600",
+  cultural: "from-aubergine via-aubergine-light to-aubergine",
+  literary: "from-aubergine via-aubergine-light to-aubergine",
+  workshop: "from-aubergine via-aubergine-light to-aubergine",
+  competition: "from-aubergine via-aubergine-light to-aubergine",
 };
 
 function Schedule() {
@@ -296,8 +296,8 @@ function Schedule() {
                   key={day}
                   onClick={() => setSelectedDay(day)}
                   className={`px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-full font-bold text-sm sm:text-base transition-all duration-300 transform hover:scale-105 will-change-transform ${selectedDay === day
-                    ? "bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/40"
-                    : "bg-white/90 text-gray-900 hover:bg-white border-2 border-purple-200"
+                    ? "bg-mint hover:bg-mint-hover text-aubergine shadow-lg shadow-mint/30"
+                    : "bg-white/90 text-gray-900 hover:bg-white border-2 border-aubergine/20"
                     }`}
                   style={{
                     animation: `fade-in 0.5s ease-out ${index * 0.1}s both`,
@@ -312,18 +312,18 @@ function Schedule() {
             {mainAttractions[selectedDay] && (
               <div className="mb-8 sm:mb-12 md:mb-16">
                 <div className="text-center mb-4 sm:mb-6">
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-black bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-black bg-mint text-aubergine bg-clip-text text-transparent">
                     ✨ Main Attraction ✨
                   </h2>
                 </div>
                 {/* Constrained width on mobile */}
                 <div className="max-w-xs sm:max-w-xl md:max-w-2xl mx-auto px-2 sm:px-0">
-                  <div className="relative bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 p-[2px] rounded-2xl shadow-lg shadow-purple-500/20">
-                    <div className="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-2xl p-5 sm:p-6 md:p-8">
+                  <div className="relative bg-mint text-aubergine p-[2px] rounded-2xl shadow-lg shadow-purple-500/20">
+                    <div className="bg-buttercream rounded-2xl p-5 sm:p-6 md:p-8">
                       <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
                         {/* Artist Image */}
                         <div className="relative flex-shrink-0">
-                          <div className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-[3px] border-white shadow-lg shadow-purple-500/30">
+                          <div className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-[3px] border-white shadow-lg shadow-mint/25">
                             <img
                               src={mainAttractions[selectedDay].artistImage}
                               alt={mainAttractions[selectedDay].artistName}
@@ -349,7 +349,7 @@ function Schedule() {
                               {mainAttractions[selectedDay].time}
                             </span>
                             <span className="flex items-center gap-1 text-gray-500 text-sm">
-                              <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-4 h-4 text-aubergine" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                               </svg>
@@ -361,7 +361,7 @@ function Schedule() {
                           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-3 border-t border-gray-200">
                             <div className="flex items-center gap-1.5">
                               <span className="text-sm text-gray-500">Featuring:</span>
-                              <span className="text-lg font-black bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                              <span className="text-lg font-black bg-mint text-aubergine bg-clip-text text-transparent">
                                 {mainAttractions[selectedDay].artistName}
                               </span>
                             </div>
@@ -369,7 +369,7 @@ function Schedule() {
                               href={mainAttractions[selectedDay].artistInstagram}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white text-sm font-bold rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300"
+                              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-mint hover:bg-mint-hover text-aubergine text-sm font-bold rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300"
                             >
                               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -396,7 +396,7 @@ function Schedule() {
             <div className="max-w-6xl mx-auto px-2 sm:px-4">
               <div className="relative pb-12 sm:pb-16 md:pb-20">
                 {/* Vertical line - centered on desktop, left on mobile */}
-                <div className="absolute left-6 sm:left-8 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 sm:w-1 bg-gradient-to-b from-pink-500 via-purple-600 to-indigo-600"></div>
+                <div className="absolute left-6 sm:left-8 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 sm:w-1 bg-gradient-to-b from-aubergine via-aubergine-light to-aubergine"></div>
 
                 {/* Timeline events */}
                 <div className="relative">
@@ -411,8 +411,8 @@ function Schedule() {
                       }}
                     >
                       {/* Timeline dot - left on mobile, centered on desktop */}
-                      <div className="absolute left-6 sm:left-8 md:left-1/2 transform -translate-x-1/2 md:-translate-y-1/2 top-4 sm:top-6 md:top-12 w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 shadow-lg z-10 border-2 sm:border-3 md:border-4 border-purple-50">
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 animate-ping opacity-75"></div>
+                      <div className="absolute left-6 sm:left-8 md:left-1/2 transform -translate-x-1/2 md:-translate-y-1/2 top-4 sm:top-6 md:top-12 w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-mint text-aubergine shadow-lg z-10 border-2 sm:border-3 md:border-4 border-buttercream">
+                        <div className="absolute inset-0 rounded-full bg-mint text-aubergine animate-ping opacity-75"></div>
                       </div>
 
                       {/* Event card - single column on mobile, alternating on desktop */}
@@ -424,8 +424,8 @@ function Schedule() {
                       >
                         <div
                           className={`rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 lg:p-6 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:scale-105 relative will-change-transform ${index % 2 === 0
-                            ? "bg-gradient-to-br from-white/98 to-purple-50/95 border-2 border-purple-300/60 md:border-purple-200/50"
-                            : "bg-gradient-to-br from-white/98 to-pink-50/95 border-2 border-pink-300/60 md:border-purple-200/50"
+                            ? "bg-white/95 border border-aubergine/15"
+                            : "bg-buttercream-soft/95 border border-aubergine/20"
                             } ${index % 2 === 0 ? "slide-in-left" : "slide-in-right"
                             }`}
                           style={{
@@ -443,8 +443,8 @@ function Schedule() {
                               ? "md:right-0 left-0 md:rounded-l-full rounded-r-full"
                               : "left-0 rounded-r-full"
                               } top-1/2 -translate-y-1/2 h-8 sm:h-10 md:h-12 lg:h-16 w-1 sm:w-1.5 md:w-2 ${index % 2 === 0
-                                ? "bg-gradient-to-b from-purple-500 via-purple-600 to-indigo-600"
-                                : "bg-gradient-to-b from-pink-500 via-pink-600 to-rose-600"
+                                ? "bg-aubergine"
+                                : "bg-mint"
                               }`}
                           ></div>
 
@@ -456,9 +456,9 @@ function Schedule() {
                               } mb-2 sm:mb-3 md:mb-4`}
                           >
                             <div
-                              className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded-full text-white shadow-lg ${index % 2 === 0
-                                ? "bg-gradient-to-r from-purple-500 to-indigo-600"
-                                : "bg-gradient-to-r from-pink-500 to-rose-600"
+                              className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded-full shadow-lg ${index % 2 === 0
+                                ? "bg-aubergine text-buttercream"
+                                : "bg-mint text-aubergine"
                                 }`}
                             >
                               <svg
@@ -488,9 +488,9 @@ function Schedule() {
                               } mb-2 sm:mb-2.5 md:mb-3`}
                           >
                             <span
-                              className={`px-2.5 sm:px-3 md:px-4 py-0.5 sm:py-1 md:py-1.5 text-[10px] sm:text-xs font-bold uppercase rounded-full text-white shadow-md ${index % 2 === 0
-                                ? "bg-gradient-to-r from-purple-600 to-indigo-700"
-                                : "bg-gradient-to-r from-pink-600 to-rose-700"
+                              className={`px-2.5 sm:px-3 md:px-4 py-0.5 sm:py-1 md:py-1.5 text-[10px] sm:text-xs font-bold uppercase rounded-full shadow-sm ${index % 2 === 0
+                                ? "bg-buttercream-soft text-aubergine border border-aubergine/20"
+                                : "bg-aubergine text-buttercream"
                                 }`}
                             >
                               {event.category}
@@ -526,8 +526,8 @@ function Schedule() {
                           >
                             <svg
                               className={`w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 ${index % 2 === 0
-                                ? "text-purple-600"
-                                : "text-pink-600"
+                                ? "text-aubergine"
+                                : "text-aubergine"
                                 }`}
                               fill="none"
                               stroke="currentColor"
@@ -559,8 +559,8 @@ function Schedule() {
                             >
                               <svg
                                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 ${index % 2 === 0
-                                  ? "text-purple-600"
-                                  : "text-pink-600"
+                                  ? "text-aubergine"
+                                  : "text-aubergine"
                                   }`}
                                 fill="none"
                                 stroke="currentColor"
@@ -593,11 +593,11 @@ function Schedule() {
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-20 right-4 z-40 w-12 h-12 bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500 hover:from-pink-600 hover:via-purple-600 hover:to-indigo-600 rounded-full shadow-xl hover:shadow-purple-500/50 transition-all duration-300 flex items-center justify-center group hover:scale-110 active:scale-95"
+          className="fixed bottom-20 right-4 z-40 w-12 h-12 bg-mint hover:bg-mint-hover text-aubergine rounded-full shadow-xl shadow-mint/30 transition-all duration-300 flex items-center justify-center group hover:scale-110 active:scale-95"
           aria-label="Scroll to top"
         >
           <svg
-            className="w-6 h-6 text-white transform group-hover:-translate-y-0.5 transition-transform"
+            className="w-6 h-6 text-aubergine transform group-hover:-translate-y-0.5 transition-transform"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
