@@ -131,7 +131,7 @@ export default function EventModal({
             {/* Description Section */}
             <div className="mb-6 sm:mb-8">
               <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                <div className="w-1 h-6 sm:h-8 bg-gradient-to-b from-pink-500 to-pink-500 rounded-full"></div>
+                <div className="w-1 h-6 sm:h-8 bg-mint rounded-full"></div>
                 <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
                   Description
                 </h3>
@@ -144,7 +144,7 @@ export default function EventModal({
             {/* Rules Section */}
             <div>
               <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                <div className="w-1 h-6 sm:h-8 bg-gradient-to-b from-pink-500 to-pink-500 rounded-full"></div>
+                <div className="w-1 h-6 sm:h-8 bg-mint rounded-full"></div>
                 <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
                   Rules
                 </h3>
@@ -152,7 +152,7 @@ export default function EventModal({
               <ul className="space-y-2 sm:space-y-3">
                 {rules.map((rule, index) => (
                   <li key={index} className="flex items-start gap-2 sm:gap-3">
-                    <span className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-pink-500 to-pink-500 text-white rounded-full flex items-center justify-center text-xs sm:text-sm font-bold mt-0.5">
+                    <span className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 bg-aubergine text-buttercream rounded-full flex items-center justify-center text-xs sm:text-sm font-bold mt-0.5">
                       {index + 1}
                     </span>
                     <span className="text-gray-700 leading-relaxed flex-1 text-sm sm:text-base">
@@ -163,7 +163,7 @@ export default function EventModal({
               </ul>
             </div>
 
-            {/* Register Button - All registrations closed */}
+            {/* Register Button */}
             <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200">
               {isRegistered ? (
                 <div
@@ -175,14 +175,21 @@ export default function EventModal({
                   Registered ✓
                 </div>
               ) : (
-                <div
-                  className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-gray-400 text-white font-bold rounded-lg sm:rounded-xl flex items-center justify-center gap-2 text-sm sm:text-base cursor-not-allowed opacity-80"
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => {
+                    onClose();
+                    onRegister?.(eventId);
+                  }}
+                  className="w-full px-4 py-3 sm:px-6 sm:py-4 bg-mint hover:bg-mint-hover text-aubergine font-bold rounded-lg sm:rounded-xl flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg shadow-mint/25 hover:shadow-xl hover:scale-[1.01] transition-all disabled:opacity-50"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                  Registrations Closed
-                </div>
+                  {isLoading ? (
+                    <PremiumSpinner size="sm" variant="inline" />
+                  ) : (
+                    <span>{isAuthenticated ? "Register Now" : "Login to Register"}</span>
+                  )}
+                </button>
               )}
             </div>
           </div>

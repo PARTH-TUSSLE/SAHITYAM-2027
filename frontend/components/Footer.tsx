@@ -3,19 +3,19 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-gradient-to-br from-gray-900 via-gray-850 to-black text-white overflow-hidden z-20">
+    <footer className="relative bg-aubergine text-buttercream overflow-hidden z-20">
       {/* Decorative glows */}
-      <div className="absolute top-0 left-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-0 left-0 w-80 h-80 bg-mint/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-aubergine-light/40 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20 py-10 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8 sm:mb-10">
           {/* Logo and About Section */}
           <div className="space-y-3 sm:space-y-4 text-center md:text-left">
             <div className="flex items-center gap-2.5 justify-center md:justify-start">
-              <div className="w-10 h-10 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg ring-1 ring-white/20">
+              <div className="w-10 h-10 bg-mint rounded-xl flex items-center justify-center shadow-lg ring-1 ring-buttercream/20">
                 <svg
-                  className="w-6 h-6 text-white"
+                  className="w-6 h-6 text-aubergine"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -28,7 +28,7 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <span className="text-xl sm:text-2xl font-black bg-gradient-to-r from-white via-purple-100 to-pink-100 bg-clip-text text-transparent">
+              <span className="text-xl sm:text-2xl font-black text-buttercream">
                 SAHITYAM 2027
               </span>
             </div>
@@ -41,7 +41,7 @@ export default function Footer() {
                 href="https://www.instagram.com/sahitya_cgcuniversity"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:via-purple-600 hover:to-indigo-600 flex items-center justify-center transition-all duration-300 hover:scale-110 ring-1 ring-white/10"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-mint hover:text-aubergine flex items-center justify-center transition-all duration-300 hover:scale-110 ring-1 ring-white/10"
                 aria-label="Instagram"
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -75,34 +75,34 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div className="space-y-3 sm:space-y-4 text-center md:text-left">
-            <h3 className="text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400">
+            <h3 className="text-base sm:text-lg font-black text-mint">
               Quick Navigation
             </h3>
             <ul className="space-y-2 flex flex-col items-center md:items-start text-xs sm:text-sm">
               <li>
                 <a
                   href="#"
-                  className="text-gray-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group"
+                  className="text-buttercream/70 hover:text-buttercream transition-colors duration-300 flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-mint opacity-0 group-hover:opacity-100 transition-opacity"></span>
                   <span>Home</span>
                 </a>
               </li>
               <li>
                 <a
                   href="#highlights"
-                  className="text-gray-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group"
+                  className="text-buttercream/70 hover:text-buttercream transition-colors duration-300 flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-mint opacity-0 group-hover:opacity-100 transition-opacity"></span>
                   <span>Highlights (2026 & 2025)</span>
                 </a>
               </li>
               <li>
                 <a
                   href="#about"
-                  className="text-gray-400 hover:text-white transition-colors duration-300 flex items-center gap-2 group"
+                  className="text-buttercream/70 hover:text-buttercream transition-colors duration-300 flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-mint opacity-0 group-hover:opacity-100 transition-opacity"></span>
                   <span>About Sahitya Society</span>
                 </a>
               </li>
@@ -111,7 +111,7 @@ export default function Footer() {
 
           {/* Host University Info */}
           <div className="space-y-3 sm:space-y-4 text-center md:text-left">
-            <h3 className="text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400">
+            <h3 className="text-base sm:text-lg font-black text-mint">
               Organized By
             </h3>
             <p className="text-xs sm:text-sm text-gray-300 font-semibold">
@@ -128,17 +128,17 @@ export default function Footer() {
 
           {/* Announcement Card */}
           <div className="space-y-3 sm:space-y-4 text-center md:text-left">
-            <h3 className="text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400">
+            <h3 className="text-base sm:text-lg font-black text-mint">
               Stay Connected
             </h3>
-            <p className="text-gray-400 text-xs sm:text-sm">
+            <p className="text-buttercream/70 text-xs sm:text-sm">
               Follow us on Instagram for upcoming teaser releases, artist line-ups, and early announcements for SAHITYAM 2027.
             </p>
             <a
               href="https://www.instagram.com/sahitya_cgcuniversity"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold text-xs hover:scale-105 transition-all shadow-md shadow-purple-500/20"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-mint hover:bg-mint-hover text-aubergine font-bold text-xs hover:scale-105 transition-all shadow-md shadow-mint/20"
             >
               <span>Follow @sahitya_cgcuniversity</span>
             </a>
@@ -152,7 +152,7 @@ export default function Footer() {
               Designed & Developed by
             </p>
             <div className="flex items-center gap-3">
-              <span className="text-sm font-bold bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="text-sm font-bold text-mint">
                 Parth Gartan
               </span>
               <div className="flex gap-2">
@@ -160,7 +160,7 @@ export default function Footer() {
                   href="https://github.com/PARTH-TUSSLE"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:via-purple-600 hover:to-indigo-600 flex items-center justify-center transition-all hover:scale-110 ring-1 ring-white/10"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-mint hover:text-aubergine flex items-center justify-center transition-all hover:scale-110 ring-1 ring-white/10"
                   title="GitHub"
                 >
                   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -171,7 +171,7 @@ export default function Footer() {
                   href="https://www.linkedin.com/in/parthgartan/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:via-purple-600 hover:to-indigo-600 flex items-center justify-center transition-all hover:scale-110 ring-1 ring-white/10"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-mint hover:text-aubergine flex items-center justify-center transition-all hover:scale-110 ring-1 ring-white/10"
                   title="LinkedIn"
                 >
                   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">

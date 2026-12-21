@@ -279,7 +279,7 @@ export default function PendingPaymentsModal({
                 </div>
 
                 {/* Tabs */}
-                <div className="mt-4 flex gap-1 sm:gap-2 border-b border-purple-200 overflow-x-auto scrollbar-hide">
+                <div className="mt-4 flex gap-1 sm:gap-2 border-b border-aubergine/20 overflow-x-auto scrollbar-hide">
                   <button
                     onClick={() => {
                       setActiveTab("pending");
@@ -287,8 +287,8 @@ export default function PendingPaymentsModal({
                     }}
                     className={`px-3 sm:px-4 py-2 font-bold text-sm sm:text-base transition-all relative whitespace-nowrap flex-shrink-0 ${
                       activeTab === "pending"
-                        ? "text-purple-600 border-b-2 border-purple-600"
-                        : "text-gray-600 hover:text-purple-600"
+                        ? "text-aubergine border-b-2 border-purple-600"
+                        : "text-gray-600 hover:text-aubergine"
                     }`}
                   >
                     Pending
@@ -296,7 +296,7 @@ export default function PendingPaymentsModal({
                       <span
                         className={`ml-2 px-2 py-0.5 rounded-full text-xs font-black ${
                           activeTab === "pending"
-                            ? "bg-purple-600 text-white"
+                            ? "bg-mint text-aubergine"
                             : "bg-gray-200 text-gray-700"
                         }`}
                       >
@@ -386,7 +386,7 @@ export default function PendingPaymentsModal({
                       placeholder="Search by name, email, or mobile number..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full px-4 py-2.5 sm:py-3 pl-11 sm:pl-12 pr-10 text-sm sm:text-base bg-white border-2 border-purple-200 rounded-lg sm:rounded-xl focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-200 transition-all placeholder:text-gray-400"
+                      className="w-full px-4 py-2.5 sm:py-3 pl-11 sm:pl-12 pr-10 text-sm sm:text-base bg-white border-2 border-aubergine/20 rounded-lg sm:rounded-xl focus:outline-none focus:border-aubergine/40 focus:ring-2 focus:ring-purple-200 transition-all placeholder:text-gray-400"
                     />
                     <svg
                       className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
@@ -472,10 +472,10 @@ export default function PendingPaymentsModal({
                     {filteredPayments.map((payment) => (
                       <div
                         key={payment.id}
-                        className="bg-linear-to-br from-purple-50 via-pink-50 to-purple-50 rounded-lg sm:rounded-xl p-4 sm:p-5 lg:p-6 border-2 border-purple-200 hover:border-purple-300 transition-all ring-1 ring-purple-100/50"
+                        className="bg-linear-to-br from-purple-50 via-pink-50 to-purple-50 rounded-lg sm:rounded-xl p-4 sm:p-5 lg:p-6 border-2 border-aubergine/20 hover:border-aubergine/30 transition-all ring-1 ring-aubergine/10"
                       >
                         {/* Event Info */}
-                        <div className="mb-3 sm:mb-4 pb-3 sm:pb-4 border-b border-purple-200">
+                        <div className="mb-3 sm:mb-4 pb-3 sm:pb-4 border-b border-aubergine/20">
                           <div className="flex items-start sm:items-center justify-between gap-2 mb-2">
                             <h3 className="font-bold text-gray-900 text-base sm:text-lg flex-1 min-w-0">
                               {payment.event.title}
@@ -483,7 +483,7 @@ export default function PendingPaymentsModal({
                             <span
                               className={`px-2.5 sm:px-3 py-1 text-white text-xs font-bold rounded-full whitespace-nowrap shadow-md ${
                                 payment.paymentStatus === "PENDING"
-                                  ? "bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 shadow-purple-300/50"
+                                  ? "bg-mint text-aubergine shadow-aubergine/15"
                                   : payment.paymentStatus === "VERIFIED"
                                     ? "bg-gradient-to-r from-green-500 to-green-600 shadow-green-300/50"
                                     : "bg-gradient-to-r from-red-500 to-red-600 shadow-red-300/50"
@@ -555,7 +555,7 @@ export default function PendingPaymentsModal({
                             <p className="text-xs text-gray-500 font-medium mb-1">
                               Transaction ID
                             </p>
-                            <p className="font-mono text-xs sm:text-sm bg-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-purple-200 break-all">
+                            <p className="font-mono text-xs sm:text-sm bg-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-aubergine/20 break-all">
                               {payment.transactionId || "N/A"}
                             </p>
                           </div>
@@ -596,7 +596,7 @@ export default function PendingPaymentsModal({
                               Payment Screenshot
                             </p>
                             <div
-                              className="relative h-40 sm:h-48 bg-white rounded-lg overflow-hidden border-2 border-purple-200 cursor-pointer hover:border-purple-400 transition-colors group ring-1 ring-purple-100/30"
+                              className="relative h-40 sm:h-48 bg-white rounded-lg overflow-hidden border-2 border-aubergine/20 cursor-pointer hover:border-aubergine/40 transition-colors group ring-1 ring-aubergine/10/30"
                               onClick={() =>
                                 openImageModal(payment.paymentScreenshotUrl!)
                               }

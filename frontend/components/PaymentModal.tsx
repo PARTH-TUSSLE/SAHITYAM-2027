@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import PremiumSpinner from "./PremiumSpinner";
+import apiClient from "@/lib/api";
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export interface PaymentData {
   college: string;
   state: string;
   transactionId: string;
+  referralCode?: string;
   paymentScreenshot: File | null;
 }
 
@@ -44,7 +46,13 @@ export default function PaymentModal({
     college: "",
     state: "",
     transactionId: "",
+    referralCode: "",
   });
+  const [referralCheck, setReferralCheck] = useState<{
+    status: "idle" | "checking" | "valid" | "invalid";
+    message?: string;
+    college?: string;
+  }>({ status: "idle" });
   const [paymentScreenshot, setPaymentScreenshot] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -63,6 +71,20 @@ export default function PaymentModal({
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      const allowedTypes = [
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+      ];
+      if (!allowedTypes.includes(file.type)) {
+        setErrors({
+          ...errors,
+          screenshot: "Only JPG, PNG, GIF, or WebP images are allowed",
+        });
+        return;
+      }
       if (file.size > 5 * 1024 * 1024) {
         setErrors({
           ...errors,
@@ -97,10 +119,47 @@ export default function PaymentModal({
     return Object.keys(newErrors).length === 0;
   };
 
+  const verifyReferralCode = async (codeToVerify?: string) => {
+    const code = (codeToVerify ?? formData.referralCode).trim().toUpperCase();
+    if (!code) {
+      setReferralCheck({ status: "idle" });
+      return true;
+    }
+
+    setReferralCheck({ status: "checking" });
+    try {
+      const res = await apiClient.get(`/ambassadors/validate/${encodeURIComponent(code)}`);
+      if (res.data?.valid && res.data?.ambassador) {
+        const amb = res.data.ambassador;
+        setReferralCheck({
+          status: "valid",
+          message: `Verified: ${amb.name} (${amb.college})`,
+          college: amb.college,
+        });
+        if (!formData.college.trim()) {
+          setFormData((prev) => ({ ...prev, college: amb.college }));
+        }
+        return true;
+      }
+      setReferralCheck({
+        status: "invalid",
+        message: "Invalid or inactive referral code",
+      });
+      return false;
+    } catch (err: any) {
+      setReferralCheck({
+        status: "invalid",
+        message:
+          err.response?.data?.error ||
+          "Invalid or inactive campus ambassador referral code",
+      });
+      return false;
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      // In a real scenario, you would pass eventId as well
       const paymentData: PaymentData = {
         eventId: "", // This will be set by the parent component
         name: formData.name,
@@ -109,6 +168,7 @@ export default function PaymentModal({
         college: formData.college,
         state: formData.state,
         transactionId: formData.transactionId,
+        referralCode: formData.referralCode.trim().toUpperCase() || undefined,
         paymentScreenshot,
       };
       onSubmit(paymentData);
@@ -124,7 +184,9 @@ export default function PaymentModal({
         college: "",
         state: "",
         transactionId: "",
+        referralCode: "",
       });
+      setReferralCheck({ status: "idle" });
       setPaymentScreenshot(null);
       setPreviewUrl(null);
       setErrors({});
@@ -170,11 +232,11 @@ export default function PaymentModal({
                 </svg>
               </button>
               <div className="pr-12">
-                <h2 className="text-3xl font-black bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent pb-1">
+                <h2 className="text-3xl font-black text-aubergine pb-1">
                   Complete Registration
                 </h2>
                 <p className="text-gray-700 mt-2 font-medium">{eventTitle}</p>
-                <div className="mt-3 inline-block px-4 py-2 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white rounded-full font-bold shadow-md shadow-purple-300/50">
+                <div className="mt-3 inline-block px-4 py-2 bg-mint hover:bg-mint-hover text-aubergine rounded-full font-bold shadow-md shadow-aubergine/15">
                   Registration Fee: ₹{eventFee}
                 </div>
               </div>
@@ -186,7 +248,7 @@ export default function PaymentModal({
               <div className="mb-6 bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border-l-4 border-indigo-500 rounded-lg p-4 shadow-sm">
                 <div className="flex items-start gap-3">
                   <svg
-                    className="w-6 h-6 text-indigo-600 flex-shrink-0 mt-0.5"
+                    className="w-6 h-6 text-aubergine flex-shrink-0 mt-0.5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -217,10 +279,10 @@ export default function PaymentModal({
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* QR Code Section - appears second on mobile (order-2), first on desktop (lg:order-1) */}
                 <div className="space-y-4 order-2 lg:order-1">
-                  <div className="bg-gradient-to-br from-purple-50 via-pink-50 to-purple-50 rounded-2xl p-6 border-2 border-purple-200 ring-1 ring-purple-100/50">
+                  <div className="bg-gradient-to-br from-purple-50 via-pink-50 to-purple-50 rounded-2xl p-6 border-2 border-aubergine/20 ring-1 ring-aubergine/10">
                     <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
                       <svg
-                        className="w-6 h-6 text-purple-500"
+                        className="w-6 h-6 text-aubergine"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -235,7 +297,7 @@ export default function PaymentModal({
                       Scan QR Code to Pay
                     </h3>
                     <div className="bg-white rounded-xl p-4 flex items-center justify-center">
-                      <div className="relative w-64 h-64 bg-gray-100 rounded-xl flex items-center justify-center border-4 border-purple-200 ring-1 ring-purple-100/30">
+                      <div className="relative w-64 h-64 bg-gray-100 rounded-xl flex items-center justify-center border-4 border-aubergine/20 ring-1 ring-aubergine/10/30">
                         <Image
                           src={
                             eventTitle.toLowerCase().includes("photography") ||
@@ -251,11 +313,11 @@ export default function PaymentModal({
                     </div>
                     <div className="mt-4 space-y-2 text-sm text-gray-700">
                       <p className="flex items-start gap-2">
-                        <span className="text-purple-500 mt-1">•</span>
+                        <span className="text-aubergine mt-1">•</span>
                         <span>Scan the QR code using any UPI app</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <span className="text-purple-500 mt-1">•</span>
+                        <span className="text-aubergine mt-1">•</span>
                         <span>Pay ₹{eventFee} for registration</span>
                       </p>
                       <p className="flex items-start gap-2">
@@ -268,11 +330,11 @@ export default function PaymentModal({
                         </span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <span className="text-purple-500 mt-1">•</span>
+                        <span className="text-aubergine mt-1">•</span>
                         <span>Take a screenshot of successful payment</span>
                       </p>
                       <p className="flex items-start gap-2">
-                        <span className="text-purple-500 mt-1">•</span>
+                        <span className="text-aubergine mt-1">•</span>
                         <span>Upload the screenshot above</span>
                       </p>
                     </div>
@@ -293,7 +355,7 @@ export default function PaymentModal({
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-purple-400 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-purple-200/50"
+                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-aubergine/15"
                         placeholder="Enter your full name"
                         disabled={isLoading}
                       />
@@ -363,7 +425,7 @@ export default function PaymentModal({
                         onChange={(e) =>
                           setFormData({ ...formData, college: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-purple-400 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-purple-200/50"
+                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-aubergine/15"
                         placeholder="Enter your college or university name"
                         disabled={isLoading}
                       />
@@ -385,7 +447,7 @@ export default function PaymentModal({
                         onChange={(e) =>
                           setFormData({ ...formData, state: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-purple-400 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-purple-200/50"
+                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-aubergine/15"
                         placeholder="Enter your state"
                         disabled={isLoading}
                       />
@@ -394,6 +456,65 @@ export default function PaymentModal({
                           {errors.state}
                         </p>
                       )}
+                    </div>
+
+                    {/* Campus Ambassador Referral Code (Optional) */}
+                    <div>
+                      <label className="block text-sm font-bold text-gray-900 mb-2">
+                        Campus Ambassador Referral Code (Optional)
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={formData.referralCode}
+                          onChange={(e) => {
+                            setFormData({
+                              ...formData,
+                              referralCode: e.target.value.toUpperCase(),
+                            });
+                            if (referralCheck.status !== "idle") {
+                              setReferralCheck({ status: "idle" });
+                            }
+                          }}
+                          className="flex-1 px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium uppercase tracking-wider ring-1 ring-transparent focus:ring-aubergine/15"
+                          placeholder="e.g. SAH27-CGC-1234"
+                          disabled={isLoading}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => verifyReferralCode()}
+                          disabled={
+                            isLoading ||
+                            !formData.referralCode.trim() ||
+                            referralCheck.status === "checking"
+                          }
+                          className="px-4 py-3 rounded-xl bg-aubergine/10 text-aubergine font-bold text-sm hover:bg-aubergine/20 disabled:opacity-50 transition-colors shrink-0"
+                        >
+                          {referralCheck.status === "checking"
+                            ? "Checking..."
+                            : "Verify"}
+                        </button>
+                      </div>
+                      {referralCheck.status === "valid" && (
+                        <p className="text-green-600 text-xs font-semibold mt-1.5">
+                          ✓ {referralCheck.message}
+                        </p>
+                      )}
+                      {referralCheck.status === "invalid" && (
+                        <p className="text-red-500 text-xs font-semibold mt-1.5">
+                          {referralCheck.message}
+                        </p>
+                      )}
+                      {referralCheck.status === "valid" &&
+                        referralCheck.college &&
+                        formData.college.trim() &&
+                        referralCheck.college.trim().toLowerCase() !==
+                          formData.college.trim().toLowerCase() && (
+                          <p className="text-amber-600 text-xs font-semibold mt-1">
+                            Note: This code is for {referralCheck.college}. Your
+                            entered college must match to use this code.
+                          </p>
+                        )}
                     </div>
 
                     {/* Transaction ID */}
@@ -410,7 +531,7 @@ export default function PaymentModal({
                             transactionId: e.target.value,
                           })
                         }
-                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-purple-400 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-purple-200/50"
+                        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium ring-1 ring-transparent focus:ring-aubergine/15"
                         placeholder="Enter transaction ID"
                         disabled={isLoading}
                       />
@@ -429,7 +550,7 @@ export default function PaymentModal({
                       <div className="relative">
                         <input
                           type="file"
-                          accept="image/*"
+                          accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
                           onChange={handleFileChange}
                           className="hidden"
                           id="payment-screenshot"
@@ -470,7 +591,7 @@ export default function PaymentModal({
 
                       {/* Preview */}
                       {previewUrl && (
-                        <div className="mt-4 relative w-full h-40 rounded-xl overflow-hidden border-2 border-purple-200 ring-1 ring-purple-100/30">
+                        <div className="mt-4 relative w-full h-40 rounded-xl overflow-hidden border-2 border-aubergine/20 ring-1 ring-aubergine/10/30">
                           <Image
                             src={previewUrl}
                             alt="Payment screenshot preview"
@@ -489,7 +610,7 @@ export default function PaymentModal({
                 <button
                   onClick={handleSubmit}
                   disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-purple-500/40 hover:shadow-xl hover:shadow-purple-600/50 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group ring-1 ring-white/20"
+                  className="w-full bg-mint hover:bg-mint-hover text-aubergine font-bold py-4 rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group ring-1 ring-white/20"
                 >
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     {isLoading ? (

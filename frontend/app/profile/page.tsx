@@ -34,6 +34,18 @@ export default function ProfilePage() {
   const [unregisteringEventId, setUnregisteringEventId] = useState<
     string | null
   >(null);
+  const [ambassadorProfile, setAmbassadorProfile] = useState<{
+    id: string;
+    college: string;
+    referralCode: string;
+    points: number;
+    merchandiseStatus: string;
+    merchandiseNotes?: string | null;
+    totalReferrals: number;
+    verifiedReferrals: number;
+    isActive: boolean;
+  } | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   useEffect(() => {
     if (!loading && !isAuthenticated) {
@@ -65,6 +77,14 @@ export default function ProfilePage() {
 
     if (isAuthenticated) {
       fetchRegistrations();
+      apiClient
+        .get("/ambassadors/me")
+        .then((res) => {
+          if (res.data?.isAmbassador && res.data?.ambassador) {
+            setAmbassadorProfile(res.data.ambassador);
+          }
+        })
+        .catch(() => {});
     }
   }, [isAuthenticated]);
 
@@ -128,7 +148,7 @@ export default function ProfilePage() {
               <div className="flex flex-col md:flex-row items-center gap-6">
                 {/* Avatar */}
                 <div className="relative">
-                  <div className="w-20 h-20 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-md ring-2 ring-purple-200/50">
+                  <div className="w-20 h-20 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-md ring-2 ring-aubergine/15">
                     {user?.name.charAt(0).toUpperCase()}
                   </div>
                   {/* Verified Badge */}
@@ -199,8 +219,8 @@ export default function ProfilePage() {
 
                   {/* Stats */}
                   <div className="flex flex-wrap gap-3 justify-center md:justify-start mt-4">
-                    <div className="bg-purple-50 rounded-lg px-4 py-2 border border-purple-200 ring-1 ring-purple-100/50">
-                      <div className="text-lg font-bold text-purple-600">
+                    <div className="bg-buttercream-soft rounded-lg px-4 py-2 border border-aubergine/20 ring-1 ring-aubergine/10">
+                      <div className="text-lg font-bold text-aubergine">
                         {
                           registrations.filter(
                             (r) => r.isActive && r.paymentStatus !== "REJECTED"
@@ -258,6 +278,97 @@ export default function ProfilePage() {
             </div>
           </div>
 
+          {/* Campus Ambassador Card (shown if user is appointed) */}
+          {ambassadorProfile && (
+            <div className="mb-8 bg-gradient-to-r from-aubergine via-aubergine-light to-aubergine rounded-2xl p-[1px] shadow-xl">
+              <div className="bg-white/95 backdrop-blur-xl rounded-2xl p-6 md:p-8">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-aubergine/10 text-aubergine text-xs font-bold">
+                      <span>Campus Ambassador</span>
+                      <span>•</span>
+                      <span>{ambassadorProfile.college}</span>
+                    </div>
+                    <h2 className="text-xl md:text-2xl font-black text-gray-900">
+                      Your Referral & Merchandise Dashboard
+                    </h2>
+                    <p className="text-sm text-gray-600">
+                      Share your referral code with students from{" "}
+                      <strong>{ambassadorProfile.college}</strong> to earn 10
+                      points per verified registration!
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 bg-buttercream-soft border border-aubergine/20 rounded-xl px-4 py-3 shrink-0">
+                    <div>
+                      <div className="text-[11px] font-bold text-aubergine uppercase">
+                        Referral Code
+                      </div>
+                      <div className="text-lg font-black tracking-wider text-aubergine">
+                        {ambassadorProfile.referralCode}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(
+                          ambassadorProfile.referralCode
+                        );
+                        setCopiedCode(true);
+                        setTimeout(() => setCopiedCode(false), 2000);
+                      }}
+                      className="ml-2 px-3 py-1.5 rounded-lg bg-mint text-aubergine hover:bg-mint-hover text-xs font-bold transition-colors"
+                    >
+                      {copiedCode ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+                  <div className="bg-buttercream-soft rounded-xl p-3 border border-aubergine/15">
+                    <div className="text-2xl font-black text-aubergine">
+                      {ambassadorProfile.points}
+                    </div>
+                    <div className="text-xs font-semibold text-gray-600">
+                      Total Points
+                    </div>
+                  </div>
+                  <div className="bg-blue-50 rounded-xl p-3 border border-blue-100">
+                    <div className="text-2xl font-black text-blue-700">
+                      {ambassadorProfile.verifiedReferrals}
+                    </div>
+                    <div className="text-xs font-semibold text-gray-600">
+                      Verified Referrals
+                    </div>
+                  </div>
+                  <div className="bg-buttercream-soft rounded-xl p-3 border border-aubergine/15">
+                    <div className="text-2xl font-black text-aubergine">
+                      {ambassadorProfile.totalReferrals}
+                    </div>
+                    <div className="text-xs font-semibold text-gray-600">
+                      Total Referrals
+                    </div>
+                  </div>
+                  <div className="bg-buttercream-soft rounded-xl p-3 border border-aubergine/15">
+                    <div className="text-sm font-black text-aubergine mt-1">
+                      {ambassadorProfile.merchandiseStatus}
+                    </div>
+                    <div className="text-xs font-semibold text-gray-600">
+                      Merchandise Status
+                    </div>
+                  </div>
+                </div>
+
+                {ambassadorProfile.merchandiseNotes && (
+                  <p className="mt-3 text-xs text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
+                    <strong>Team Note:</strong>{" "}
+                    {ambassadorProfile.merchandiseNotes}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Registrations Section */}
           <div className="relative space-y-8">
             {/* Active Registrations */}
@@ -275,10 +386,10 @@ export default function ProfilePage() {
                 ).length === 0 ? (
                 <div className="text-center py-16 relative">
                   <div className="inline-block mb-6 relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                    <div className="absolute inset-0 bg-aubergine/15 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
                     <div className="relative w-24 h-24 mx-auto bg-gradient-to-br from-purple-100 via-pink-100 to-purple-100 rounded-3xl flex items-center justify-center">
                       <svg
-                        className="w-12 h-12 text-purple-600"
+                        className="w-12 h-12 text-aubergine"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -300,7 +411,7 @@ export default function ProfilePage() {
                   </p>
                   <button
                     onClick={() => router.push("/events")}
-                    className="relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-purple-500/40 hover:shadow-xl hover:shadow-purple-600/50 transition-all transform hover:scale-105 overflow-hidden group ring-1 ring-white/20"
+                    className="relative inline-flex items-center gap-2 px-8 py-4 bg-mint hover:bg-mint-hover text-aubergine font-bold rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all transform hover:scale-105 overflow-hidden group ring-1 ring-white/20"
                   >
                     <span className="relative z-10">Browse Events</span>
                     <svg
@@ -329,7 +440,7 @@ export default function ProfilePage() {
                         className="group relative"
                       >
                         {/* Card Glow Effect */}
-                        <div className="absolute -inset-1 bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
+                        <div className="absolute -inset-1 bg-aubergine/15 rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
 
                         <div className="relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-[1.02]">
                           <div className="relative h-48 overflow-hidden">
@@ -432,7 +543,7 @@ export default function ProfilePage() {
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                               <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-gray-500 font-medium">
                                 <svg
-                                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-500 flex-shrink-0"
+                                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-aubergine flex-shrink-0"
                                   fill="currentColor"
                                   viewBox="0 0 20 20"
                                 >
@@ -527,7 +638,7 @@ export default function ProfilePage() {
                                     unregisteringEventId ===
                                     registration.eventId
                                   }
-                                  className={`relative px-5 py-2.5 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-600 hover:via-purple-700 hover:to-indigo-700 text-white text-sm font-bold rounded-lg transition-all flex items-center gap-2 shadow-md shadow-purple-500/40 hover:shadow-lg hover:shadow-purple-600/50 overflow-hidden group ring-1 ring-white/20 ${
+                                  className={`relative px-5 py-2.5 bg-mint text-aubergine hover:from-pink-600 hover:via-purple-700 hover:to-indigo-700 text-sm font-bold rounded-lg transition-all flex items-center gap-2 shadow-md shadow-mint/30 hover:shadow-lg hover:shadow-mint/40 overflow-hidden group ring-1 ring-white/20 ${
                                     unregisteringEventId ===
                                     registration.eventId
                                       ? "opacity-70 cursor-not-allowed"

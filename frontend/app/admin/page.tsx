@@ -9,6 +9,7 @@ import apiClient from "@/lib/api";
 import BackgroundElements from "@/components/ui/BackgroundElements";
 import PendingPaymentsModal from "@/components/PendingPaymentsModal";
 import PremiumSpinner from "@/components/PremiumSpinner";
+import CampusAmbassadorAdmin from "@/components/CampusAmbassadorAdmin";
 
 interface User {
   id: string;
@@ -74,7 +75,7 @@ export default function AdminDashboard() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [loadingData, setLoadingData] = useState(true);
   const [loadingEventDetails, setLoadingEventDetails] = useState(false);
-  const [activeTab, setActiveTab] = useState<"events" | "users">("events");
+  const [activeTab, setActiveTab] = useState<"events" | "ambassadors">("events");
   const [searchQuery, setSearchQuery] = useState("");
   const [pendingPayments, setPendingPayments] = useState<PendingPayment[]>([]);
   const [verifiedPayments, setVerifiedPayments] = useState<PendingPayment[]>(
@@ -264,7 +265,7 @@ export default function AdminDashboard() {
           {/* Header */}
           <div className="mb-8">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0 ring-2 ring-purple-200/50">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-aubergine rounded-xl flex items-center justify-center shadow-lg flex-shrink-0 ring-2 ring-aubergine/15">
                 <svg
                   className="w-5 h-5 sm:w-6 sm:h-6 text-white"
                   fill="none"
@@ -280,7 +281,7 @@ export default function AdminDashboard() {
                 </svg>
               </div>
               <div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-aubergine">
                   Admin Dashboard
                 </h1>
                 <p className="text-sm sm:text-base text-gray-700 font-medium">
@@ -368,9 +369,9 @@ export default function AdminDashboard() {
                       : 0}
                   </p>
                 </div>
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-lg sm:rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-aubergine/10 rounded-lg sm:rounded-xl flex items-center justify-center">
                   <svg
-                    className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600"
+                    className="w-5 h-5 sm:w-6 sm:h-6 text-aubergine"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -392,7 +393,7 @@ export default function AdminDashboard() {
             {/* Pending Payments Notification Button */}
             <button
               onClick={() => setPendingPaymentsModalOpen(true)}
-              className="relative flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-purple-500/40 transition-all transform hover:scale-105 flex items-center justify-center gap-2 sm:gap-3 group ring-1 ring-white/20"
+              className="relative flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-mint hover:bg-mint-hover text-aubergine font-bold rounded-xl hover:shadow-lg hover:shadow-mint/30 transition-all transform hover:scale-[1.01] flex items-center justify-center gap-2 sm:gap-3 group ring-1 ring-white/20"
             >
               <svg
                 className="w-5 h-5 sm:w-6 sm:h-6 group-hover:animate-bounce flex-shrink-0"
@@ -410,21 +411,48 @@ export default function AdminDashboard() {
               <span className="text-sm sm:text-base">
                 Payment Status
                 {pendingPayments.length > 0 && (
-                  <span className="ml-2 px-2 sm:px-2.5 py-0.5 bg-white text-purple-600 text-xs sm:text-sm font-black rounded-full">
+                  <span className="ml-2 px-2 sm:px-2.5 py-0.5 bg-white text-aubergine text-xs sm:text-sm font-black rounded-full">
                     {pendingPayments.length}
                   </span>
                 )}
               </span>
               {pendingPayments.length > 0 && (
                 <>
-                  <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-purple-400 rounded-full animate-ping"></span>
-                  <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-purple-400 rounded-full"></span>
+                  <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-mint rounded-full animate-ping"></span>
+                  <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-mint rounded-full"></span>
                 </>
               )}
             </button>
           </div>
 
-          {/* Events List */}
+          {/* Admin Section Tabs */}
+          <div className="flex gap-2 mb-6">
+            <button
+              onClick={() => setActiveTab("events")}
+              className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+                activeTab === "events"
+                  ? "bg-mint text-aubergine shadow-md"
+                  : "bg-white/80 text-gray-700 hover:bg-buttercream-soft border border-aubergine/15"
+              }`}
+            >
+              Event Registrations
+            </button>
+            <button
+              onClick={() => setActiveTab("ambassadors")}
+              className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+                activeTab === "ambassadors"
+                  ? "bg-mint text-aubergine shadow-md"
+                  : "bg-white/80 text-gray-700 hover:bg-buttercream-soft border border-aubergine/15"
+              }`}
+            >
+              Campus Ambassadors
+            </button>
+          </div>
+
+          {activeTab === "ambassadors" ? (
+            <CampusAmbassadorAdmin />
+          ) : (
+          /* Events List */
           <div className="bg-white/80 backdrop-blur-sm rounded-lg sm:rounded-xl lg:rounded-2xl shadow-lg border border-white/50 overflow-hidden">
             <div className="p-3 sm:p-4 lg:p-6 border-b border-gray-200">
               <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">
@@ -474,7 +502,7 @@ export default function AdminDashboard() {
                     </div>
                     <button
                       onClick={() => viewEventDetails(event.id)}
-                      className="px-4 py-2 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white text-sm sm:text-base font-medium rounded-lg hover:shadow-lg hover:shadow-purple-500/40 transition-all duration-200 hover:scale-105 whitespace-nowrap w-full sm:w-auto ring-1 ring-white/20"
+                      className="px-4 py-2 bg-mint hover:bg-mint-hover text-aubergine text-sm sm:text-base font-medium rounded-lg hover:shadow-lg hover:shadow-mint/30 transition-all duration-200 hover:scale-105 whitespace-nowrap w-full sm:w-auto ring-1 ring-white/20"
                     >
                       View Details
                     </button>
@@ -483,6 +511,7 @@ export default function AdminDashboard() {
               ))}
             </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -496,14 +525,14 @@ export default function AdminDashboard() {
                 <div className="w-20 h-20 relative">
                   {/* Middle rotating ring */}
                   <div
-                    className="absolute inset-2 rounded-full border-4 border-transparent border-b-indigo-500 border-l-purple-400 animate-spin"
+                    className="absolute inset-2 rounded-full border-4 border-transparent border-b-aubergine border-l-mint animate-spin"
                     style={{
                       animationDirection: "reverse",
                       animationDuration: "1.5s",
                     }}
                   ></div>
                   {/* Inner pulsing circle */}
-                  <div className="absolute inset-4 rounded-full bg-gradient-to-br from-purple-400 via-pink-500 to-indigo-500 animate-pulse"></div>
+                  <div className="absolute inset-4 rounded-full bg-aubergine animate-pulse"></div>
                   {/* Center icon */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <svg
@@ -522,12 +551,12 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 {/* Glow effect */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-indigo-500 opacity-20 blur-xl animate-pulse"></div>
+                <div className="absolute inset-0 rounded-full bg-aubergine opacity-20 blur-xl animate-pulse"></div>
               </div>
 
               {/* Text content */}
               <div className="text-center space-y-2">
-                <h3 className="text-xl font-black text-gray-900 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 bg-clip-text text-transparent">
+                <h3 className="text-xl font-black text-gray-900 text-aubergine">
                   Loading Registration Details
                 </h3>
                 <p className="text-gray-600 text-sm">
@@ -540,7 +569,7 @@ export default function AdminDashboard() {
                 {[...Array(3)].map((_, i) => (
                   <div
                     key={i}
-                    className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 animate-bounce shadow-lg shadow-purple-300/50"
+                    className="w-2.5 h-2.5 rounded-full bg-aubergine animate-bounce shadow-lg shadow-aubergine/15"
                     style={{ animationDelay: `${i * 150}ms` }}
                   ></div>
                 ))}
@@ -634,7 +663,7 @@ export default function AdminDashboard() {
                         placeholder="Search by name or mobile..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 sm:pl-12 pr-4 py-2 sm:py-2.5 lg:py-3 bg-gray-50 border-2 border-gray-200 rounded-lg sm:rounded-xl focus:border-purple-400 focus:bg-white transition-all outline-none font-medium text-sm sm:text-base text-gray-900 placeholder-gray-500 ring-1 ring-transparent focus:ring-purple-200/50"
+                        className="w-full pl-10 sm:pl-12 pr-4 py-2 sm:py-2.5 lg:py-3 bg-gray-50 border-2 border-gray-200 rounded-lg sm:rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium text-sm sm:text-base text-gray-900 placeholder-gray-500 ring-1 ring-transparent focus:ring-aubergine/15"
                       />
                       {searchQuery && (
                         <button
@@ -697,7 +726,7 @@ export default function AdminDashboard() {
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
                             <div className="flex items-start sm:items-center gap-2 sm:gap-3 lg:gap-4">
-                              <div className="w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-sm sm:text-base lg:text-lg flex-shrink-0 ring-2 ring-purple-200/50">
+                              <div className="w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-aubergine rounded-full flex items-center justify-center text-white font-bold text-sm sm:text-base lg:text-lg flex-shrink-0 ring-2 ring-aubergine/15">
                                 {registration.user.name.charAt(0).toUpperCase()}
                               </div>
                               <div className="min-w-0 flex-1">
