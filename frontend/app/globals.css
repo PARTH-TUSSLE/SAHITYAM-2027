@@ -3,11 +3,44 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --color-buttercream: #FFFDF5;
+  --color-buttercream-soft: #FAF5E4;
+  --color-aubergine: #24112E;
+  --color-aubergine-light: #3A1D4A;
+  --color-aubergine-muted: #5A3D6B;
+  --color-mint: #C6EE00;
+  --color-mint-hover: #B2D600;
+  --ease-out-emil: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-emil: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --background: var(--color-buttercream);
+  --foreground: var(--color-aubergine);
+  --card: #FFFFFF;
+  --card-foreground: var(--color-aubergine);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--color-aubergine);
+  --primary: var(--color-mint);
+  --primary-foreground: var(--color-aubergine);
+  --secondary: var(--color-buttercream-soft);
+  --secondary-foreground: var(--color-aubergine);
+  --muted: var(--color-buttercream-soft);
+  --muted-foreground: var(--color-aubergine-muted);
+  --accent: var(--color-mint);
+  --accent-foreground: var(--color-aubergine);
+  --border: rgba(36, 17, 46, 0.14);
+  --input: rgba(36, 17, 46, 0.16);
+  --ring: var(--color-mint);
+  --radius: 0.75rem;
+}
+
 html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -34,9 +67,34 @@ iframe {
   }
 }
 
-* {
+body {
   font-family:
-    var(--font-poppins), "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    var(--font-space-grotesk), "Space Grotesk", "Segoe UI", Tahoma, Geneva,
+    Verdana, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea,
+label,
+nav {
+  font-family:
+    var(--font-space-grotesk), "Space Grotesk", "Segoe UI", Tahoma, Geneva,
+    Verdana, sans-serif;
+}
+
+p,
+blockquote,
+.font-hand {
+  font-family:
+    var(--font-edu-hand), "Edu VIC WA NT Hand", cursive, sans-serif;
 }
 
 /* Hide Scrollbar */
@@ -209,18 +267,26 @@ html {
 }
 
 .hover\:scrollbar-default:hover::-webkit-scrollbar-thumb {
-  background: linear-gradient(to right, #ec4899, #a855f7, #6366f1);
+  background: var(--color-aubergine);
   border-radius: 10px;
 }
 
 .hover\:scrollbar-default:hover::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to right, #db2777, #9333ea, #4f46e5);
+  background: var(--color-mint);
 }
 
 @theme inline {
+  --color-buttercream: var(--color-buttercream);
+  --color-buttercream-soft: var(--color-buttercream-soft);
+  --color-aubergine: var(--color-aubergine);
+  --color-aubergine-light: var(--color-aubergine-light);
+  --color-aubergine-muted: var(--color-aubergine-muted);
+  --color-mint: var(--color-mint);
+  --color-mint-hover: var(--color-mint-hover);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-space-grotesk);
+  --font-hand: var(--font-edu-hand);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -724,12 +790,12 @@ html {
 
 /* Festive background */
 .bg-festive {
-  background: linear-gradient(135deg, #fff0f5 0%, #ffd1dc 100%);
+  background-color: var(--color-buttercream);
   background-image:
-    radial-gradient(circle at 20% 30%, #ffb6c1 1px, transparent 1px),
-    radial-gradient(circle at 80% 20%, #ff69b4 1px, transparent 1px),
-    radial-gradient(circle at 40% 80%, #db7093 1px, transparent 1px),
-    radial-gradient(circle at 90% 70%, #ff1493 1px, transparent 1px);
+    radial-gradient(circle at 20% 30%, rgba(36, 17, 46, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(36, 17, 46, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(198, 238, 0, 0.18) 1px, transparent 1px),
+    radial-gradient(circle at 90% 70%, rgba(36, 17, 46, 0.06) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
@@ -1105,11 +1171,8 @@ html {
 .text-literary-gradient {
   background: linear-gradient(
     135deg,
-    #8b5cf6 0%,
-    #ec4899 25%,
-    #f59e0b 50%,
-    #8b5cf6 75%,
-    #ec4899 100%
+    var(--color-aubergine) 0%,
+    var(--color-aubergine-light) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -1159,11 +1222,9 @@ html {
 .bg-parchment {
   background: linear-gradient(
     135deg,
-    #fdf6e3 0%,
-    #f5e6d3 25%,
-    #fdf6e3 50%,
-    #ede1ca 75%,
-    #fdf6e3 100%
+    var(--color-buttercream) 0%,
+    var(--color-buttercream-soft) 50%,
+    var(--color-buttercream) 100%
   );
   background-size: 400% 400%;
   position: relative;
@@ -1177,8 +1238,8 @@ html {
     0deg,
     transparent,
     transparent 2px,
-    rgba(139, 92, 246, 0.03) 2px,
-    rgba(139, 92, 246, 0.03) 4px
+    rgba(36, 17, 46, 0.03) 2px,
+    rgba(36, 17, 46, 0.03) 4px
   );
   pointer-events: none;
 }
@@ -1188,7 +1249,7 @@ html {
   border: 2px solid transparent;
   background:
     linear-gradient(white, white) padding-box,
-    linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b) border-box;
+    linear-gradient(135deg, var(--color-aubergine), var(--color-mint)) border-box;
   position: relative;
 }
 
@@ -1198,7 +1259,7 @@ html {
   position: absolute;
   width: 20px;
   height: 20px;
-  border: 2px solid #8b5cf6;
+  border: 2px solid var(--color-aubergine);
 }
 
 .border-ornate::before {

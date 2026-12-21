@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Space_Grotesk, Edu_VIC_WA_NT_Hand } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -7,10 +7,16 @@ import { Toaster } from "react-hot-toast";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BackgroundMusicPlayer from "@/components/BackgroundMusicPlayer";
 
-const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800"],
+const spaceGrotesk = Space_Grotesk({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-space-grotesk",
+});
+
+const eduHand = Edu_VIC_WA_NT_Hand({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-edu-hand",
 });
 
 export const metadata: Metadata = {
@@ -68,8 +74,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full w-full overflow-x-hidden">
+    <html
+      lang="en"
+      className={`h-full w-full overflow-x-clip ${spaceGrotesk.variable} ${eduHand.variable}`}
+    >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Space+Grotesk:wght@300..700&display=swap"
+          rel="stylesheet"
+        />
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-2D75SV5JMJ"
@@ -85,7 +104,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${poppins.variable} antialiased font-sans overflow-x-hidden`}
+        className={`${spaceGrotesk.className} antialiased font-sans overflow-x-clip`}
       >
         <Toaster
           position="top-right"

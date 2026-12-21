@@ -1,4 +1,4 @@
-import axios, { AxiosError, AxiosRequestConfig } from "axios";
+import axios, { AxiosError } from "axios";
 
 // Error response interface
 interface ErrorResponse {
@@ -7,11 +7,10 @@ interface ErrorResponse {
   details?: any;
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
-// Request retry configuration
-const MAX_RETRIES = 0; // Disabled for static site mode
-const REQUEST_TIMEOUT = 10000;
+const REQUEST_TIMEOUT = 25000;
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -37,10 +36,19 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Response interceptor - silent in static mode so users never see errors
+// Response interceptor
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError<ErrorResponse>) => {
+    if (
+      typeof window !== "undefined" &&
+      error.response?.status === 401 &&
+      !window.location.pathname.startsWith("/login") &&
+      !window.location.pathname.startsWith("/register")
+    ) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+    }
     return Promise.reject(error);
   }
 );
