@@ -248,9 +248,10 @@ export function createBookAssembly(textures: LiteraryTextureBundle): BookAssembl
         color: 0xffffff,
         map: tex,
         bumpMap: textures.paperBump,
-        bumpScale: 0.003,
-        roughness: 0.82,
-        metalness: 0.01,
+        bumpScale: 0.002,
+        roughness: 0.92,
+        metalness: 0.0,
+        envMapIntensity: 0.28,
       })
   );
 
@@ -397,7 +398,7 @@ export function createBookAssembly(textures: LiteraryTextureBundle): BookAssembl
     pageMesh.receiveShadow = true;
 
     // Stacked cleanly atop the curved text blocks when assembled
-    const yStack = 0.012 + (pagesPerSide - 1 - sideIdx) * 0.01;
+    const yStack = 0.018 + (pagesPerSide - 1 - sideIdx) * 0.014;
     const basePos = new THREE.Vector3(dir * 0.04, yStack, 0);
     const baseRot = new THREE.Euler(0, 0, dir * (-0.08 + sideIdx * 0.004));
 

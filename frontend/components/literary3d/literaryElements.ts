@@ -285,10 +285,12 @@ function createInkTrails(): InkTrailEntry[] {
  */
 function createGlyphTileTexture(glyph: string, isHindi: boolean): THREE.CanvasTexture {
   const size = 256;
+  const scale = 2; // 512x512 crisp Retina glyph tile
   const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = size * scale;
+  canvas.height = size * scale;
   const ctx = canvas.getContext("2d")!;
+  ctx.scale(scale, scale);
 
   // Deep aubergine face with double gilt border
   ctx.fillStyle = SAHITYAM_PALETTE.aubergine;
@@ -313,6 +315,9 @@ function createGlyphTileTexture(glyph: string, isHindi: boolean): THREE.CanvasTe
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
   return tex;
 }
 

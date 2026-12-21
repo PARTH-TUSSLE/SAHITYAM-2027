@@ -76,7 +76,7 @@ export default function LiteraryCanvas({
         navigator.hardwareConcurrency !== undefined &&
         navigator.hardwareConcurrency <= 4);
 
-    const maxDpr = isLowPowerDevice ? 1.5 : 2;
+    const maxDpr = 2.5;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -124,7 +124,7 @@ export default function LiteraryCanvas({
     const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.35);
     keyLight.position.set(4.5, 6.8, 4.8);
     keyLight.castShadow = true;
-    const shadowSize = isLowPowerDevice ? 1024 : 2048;
+    const shadowSize = 2048;
     keyLight.shadow.mapSize.set(shadowSize, shadowSize);
     keyLight.shadow.camera.left = -4.5;
     keyLight.shadow.camera.right = 4.5;
@@ -479,7 +479,7 @@ export default function LiteraryCanvas({
       // --- 9. DETERMINISTIC CINEMATIC CAMERA ---
       const isPortraitMobile = currentAspect < 0.85;
       const responsiveZScale = isPortraitMobile
-        ? Math.min(1.42, 1.04 / Math.max(0.58, currentAspect))
+        ? Math.min(1.56, 1.18 / Math.max(0.56, currentAspect))
         : 1.0;
 
       const camBaseY = lerp(1.85, 2.52, layDownEnv * motionScale);

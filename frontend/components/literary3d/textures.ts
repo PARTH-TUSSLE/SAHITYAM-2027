@@ -600,52 +600,54 @@ function drawPageSketch(
 function createSinglePageTexture(spec: PageSpreadSpec): THREE.CanvasTexture {
   const w = 512;
   const h = 720;
-  const [canvas, ctx] = createCanvas(w, h);
+  const scale = 2; // 1024x1440 backing store for razor-sharp Retina/mobile typography
+  const [canvas, ctx] = createCanvas(w * scale, h * scale);
+  ctx.scale(scale, scale);
 
-  // Warm archival paper gradient + spine-gutter shadow
+  // Warm matte cotton-rag paper gradient + spine-gutter shadow (avoids highlight blowout)
   const bg = ctx.createLinearGradient(spec.isRightPage ? 0 : w, 0, spec.isRightPage ? w : 0, 0);
-  bg.addColorStop(0, "#E7DAC0");
-  bg.addColorStop(0.08, "#F8F1DF");
-  bg.addColorStop(0.32, SAHITYAM_PALETTE.buttercream);
-  bg.addColorStop(0.94, SAHITYAM_PALETTE.buttercreamSoft);
-  bg.addColorStop(1, "#EDE0C7");
+  bg.addColorStop(0, "#DECFAF");
+  bg.addColorStop(0.08, "#F0E6CE");
+  bg.addColorStop(0.32, "#F6EFE0");
+  bg.addColorStop(0.94, "#F1E8D4");
+  bg.addColorStop(1, "#E2D3B4");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
   // Subtle paper fibers
   const rand = pseudoRandom(spec.folio.charCodeAt(0) * 97 + (spec.isRightPage ? 17 : 3));
   for (let i = 0; i < 900; i++) {
-    ctx.fillStyle = rand() > 0.5 ? "rgba(90, 61, 107, 0.03)" : "rgba(201, 164, 88, 0.04)";
+    ctx.fillStyle = rand() > 0.5 ? "rgba(90, 61, 107, 0.035)" : "rgba(180, 140, 72, 0.045)";
     ctx.fillRect(rand() * w, rand() * h, 1 + rand() * 3, 1);
   }
 
-  // Editorial double margin frame
-  ctx.strokeStyle = "rgba(36, 17, 46, 0.2)";
-  ctx.lineWidth = 1.4;
+  // Editorial double margin frame (crisp ink weight)
+  ctx.strokeStyle = "rgba(36, 17, 46, 0.34)";
+  ctx.lineWidth = 1.6;
   ctx.strokeRect(38, 42, w - 76, h - 84);
-  ctx.strokeStyle = "rgba(201, 164, 88, 0.45)";
-  ctx.lineWidth = 0.8;
+  ctx.strokeStyle = "rgba(182, 142, 68, 0.62)";
+  ctx.lineWidth = 1.1;
   ctx.strokeRect(45, 49, w - 90, h - 98);
 
   // Running header & folio
-  ctx.fillStyle = "rgba(90, 61, 107, 0.72)";
-  ctx.font = "600 13px Georgia, serif";
+  ctx.fillStyle = "#3E234E";
+  ctx.font = "700 13.5px Georgia, serif";
   ctx.textAlign = "center";
   ctx.fillText(`SAHITYAM  •  ${spec.chapter}`, w / 2, 78);
 
-  // Decorative mint-gold bar
-  ctx.fillStyle = SAHITYAM_PALETTE.gold;
-  ctx.fillRect(w / 2 - 28, 90, 56, 1.5);
+  // Decorative gold bar
+  ctx.fillStyle = "#B89042";
+  ctx.fillRect(w / 2 - 30, 90, 60, 2);
 
-  // Heading
-  ctx.fillStyle = SAHITYAM_PALETTE.aubergine;
-  ctx.font = "700 28px Georgia, serif";
+  // Heading (high-contrast deep ink)
+  ctx.fillStyle = "#1B0B24";
+  ctx.font = "700 30px Georgia, serif";
   ctx.fillText(spec.heading, w / 2, 134);
 
   // Hindi subtitle
-  ctx.fillStyle = SAHITYAM_PALETTE.aubergineMuted;
-  ctx.font = "500 17px 'Noto Sans Devanagari', Georgia, serif";
-  ctx.fillText(spec.hindiLine, w / 2, 166);
+  ctx.fillStyle = "#3E234E";
+  ctx.font = "600 18px 'Noto Sans Devanagari', Georgia, serif";
+  ctx.fillText(spec.hindiLine, w / 2, 168);
 
   // Botanical/literary sketch in upper-middle band
   drawPageSketch(ctx, spec.sketchType, w / 2, 250);
@@ -656,7 +658,7 @@ function createSinglePageTexture(spec: PageSpreadSpec): THREE.CanvasTexture {
   ctx.fillStyle = SAHITYAM_PALETTE.aubergine;
   ctx.fillRect(textX, bodyTop - 32, 42, 42);
   ctx.strokeStyle = SAHITYAM_PALETTE.goldBright;
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.8;
   ctx.strokeRect(textX + 2, bodyTop - 30, 38, 38);
 
   ctx.fillStyle = SAHITYAM_PALETTE.buttercream;
@@ -664,16 +666,16 @@ function createSinglePageTexture(spec: PageSpreadSpec): THREE.CanvasTexture {
   ctx.textAlign = "center";
   ctx.fillText(spec.dropCap, textX + 21, bodyTop - 2);
 
-  // Body lines + subtle ruled guide lines
+  // Body lines + subtle ruled guide lines (stronger legibility)
   ctx.textAlign = "left";
-  ctx.fillStyle = SAHITYAM_PALETTE.ink;
-  ctx.font = "italic 16.5px Georgia, serif";
+  ctx.fillStyle = "#190920";
+  ctx.font = "italic 600 17.5px Georgia, serif";
   spec.verse.forEach((line, idx) => {
     const y = bodyTop + idx * 30;
     const xStart = idx === 0 ? textX + 52 : textX;
     if (line.length > 0) {
       ctx.fillText(line, xStart, y);
-      ctx.strokeStyle = "rgba(36, 17, 46, 0.06)";
+      ctx.strokeStyle = "rgba(36, 17, 46, 0.09)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(textX, y + 9);
@@ -683,13 +685,16 @@ function createSinglePageTexture(spec: PageSpreadSpec): THREE.CanvasTexture {
   });
 
   // Footer folio + fleuron
-  ctx.fillStyle = "rgba(36, 17, 46, 0.68)";
-  ctx.font = "600 14px Georgia, serif";
+  ctx.fillStyle = "#24112E";
+  ctx.font = "700 15px Georgia, serif";
   ctx.textAlign = "center";
   ctx.fillText(`— ${spec.folio} —`, w / 2, h - 66);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
   return tex;
 }
 
@@ -799,7 +804,7 @@ export function createLiteraryTextureBundle(maxAnisotropy = 4): LiteraryTextureB
     contactShadow,
   ];
 
-  const cappedAniso = Math.min(8, Math.max(1, maxAnisotropy));
+  const cappedAniso = Math.min(16, Math.max(1, maxAnisotropy));
   for (const tex of allTextures) {
     tex.anisotropy = cappedAniso;
   }
