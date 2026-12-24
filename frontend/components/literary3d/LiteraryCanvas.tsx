@@ -478,8 +478,10 @@ export default function LiteraryCanvas({
 
       // --- 9. DETERMINISTIC CINEMATIC CAMERA ---
       const isPortraitMobile = currentAspect < 0.85;
+      // Pull the camera back on portrait screens so the book and quill fit inside
+      // the viewport with a margin. Narrower screens need more distance.
       const responsiveZScale = isPortraitMobile
-        ? Math.min(1.56, 1.18 / Math.max(0.56, currentAspect))
+        ? Math.min(1.95, 1.3 / Math.max(0.5, currentAspect))
         : 1.0;
 
       const camBaseY = lerp(1.85, 2.52, layDownEnv * motionScale);
