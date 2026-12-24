@@ -1,6 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useLayoutEffect, useMemo, useCallback } from "react";
+
+// Runs before paint on the client to avoid a size flash, and quietly on the server
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import Image from "next/image";
 import CurvedCarousel, { CurvedCarouselItem } from "@/components/CurvedCarousel";
 import { HIGHLIGHTS_DATA, HighlightItem } from "@/lib/highlightsData";
@@ -13,7 +17,7 @@ export default function HighlightsSection() {
   const [isMobile, setIsMobile] = useState(false);
 
   // Smaller cards and tighter rows on mobile viewports
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(max-width: 640px)");
     const update = () => setIsMobile(mq.matches);
     update();
