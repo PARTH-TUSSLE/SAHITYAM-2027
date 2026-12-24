@@ -198,7 +198,7 @@ export default function PaymentModal({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 bg-black/60 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={handleClose}
         >
           <motion.div
@@ -206,16 +206,17 @@ export default function PaymentModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full my-8 max-h-[90vh] overflow-hidden"
+            className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl max-w-4xl w-full my-3 sm:my-8 max-h-[92dvh] sm:max-h-[90dvh] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {/* Header */}
-            <div className="relative p-6 border-b border-gray-200 bg-gradient-to-r from-purple-50 via-pink-50 to-purple-50">
+            <div className="relative shrink-0 p-4 pr-14 sm:p-6 sm:pr-16 border-b border-gray-200 bg-gradient-to-r from-purple-50 via-pink-50 to-purple-50">
               <button
                 onClick={handleClose}
                 disabled={isLoading}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-colors disabled:opacity-50"
+                aria-label="Close"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-colors disabled:opacity-50"
               >
                 <svg
                   className="w-6 h-6 text-gray-600"
@@ -231,24 +232,24 @@ export default function PaymentModal({
                   />
                 </svg>
               </button>
-              <div className="pr-12">
-                <h2 className="text-3xl font-black text-aubergine pb-1">
-                  Complete Registration
-                </h2>
-                <p className="text-gray-700 mt-2 font-medium">{eventTitle}</p>
-                <div className="mt-3 inline-block px-4 py-2 bg-mint hover:bg-mint-hover text-aubergine rounded-full font-bold shadow-md shadow-aubergine/15">
-                  Registration Fee: ₹{eventFee}
-                </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-aubergine pb-1 leading-tight">
+                Complete Registration
+              </h2>
+              <p className="text-gray-700 mt-2 font-medium break-words">
+                {eventTitle}
+              </p>
+              <div className="mt-3 inline-block max-w-full px-4 py-2 bg-mint hover:bg-mint-hover text-aubergine rounded-full font-bold text-sm sm:text-base shadow-md shadow-aubergine/15">
+                Registration Fee: ₹{eventFee}
               </div>
             </div>
 
             {/* Content */}
-            <div className="p-6 md:p-8 overflow-y-auto max-h-[calc(90vh-200px)] scrollbar-hide">
+            <div className="p-4 sm:p-6 md:p-8 overflow-y-auto overflow-x-hidden flex-1 min-h-0 scrollbar-hide">
               {/* Instruction Banner */}
-              <div className="mb-6 bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border-l-4 border-indigo-500 rounded-lg p-4 shadow-sm">
+              <div className="mb-6 bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border-l-4 border-indigo-500 rounded-lg p-3 sm:p-4 shadow-sm">
                 <div className="flex items-start gap-3">
                   <svg
-                    className="w-6 h-6 text-aubergine flex-shrink-0 mt-0.5"
+                    className="w-5 h-5 sm:w-6 sm:h-6 text-aubergine flex-shrink-0 mt-0.5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -260,7 +261,7 @@ export default function PaymentModal({
                       d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                   </svg>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-bold text-gray-900 mb-1">
                       How to Complete Your Registration
                     </h4>
@@ -276,10 +277,10 @@ export default function PaymentModal({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
                 {/* QR Code Section - appears second on mobile (order-2), first on desktop (lg:order-1) */}
-                <div className="space-y-4 order-2 lg:order-1">
-                  <div className="bg-gradient-to-br from-purple-50 via-pink-50 to-purple-50 rounded-2xl p-6 border-2 border-aubergine/20 ring-1 ring-aubergine/10">
+                <div className="min-w-0 space-y-4 order-2 lg:order-1">
+                  <div className="bg-gradient-to-br from-purple-50 via-pink-50 to-purple-50 rounded-2xl p-4 sm:p-6 border-2 border-aubergine/20 ring-1 ring-aubergine/10">
                     <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
                       <svg
                         className="w-6 h-6 text-aubergine"
@@ -296,8 +297,8 @@ export default function PaymentModal({
                       </svg>
                       Scan QR Code to Pay
                     </h3>
-                    <div className="bg-white rounded-xl p-4 flex items-center justify-center">
-                      <div className="relative w-64 h-64 bg-gray-100 rounded-xl flex items-center justify-center border-4 border-aubergine/20 ring-1 ring-aubergine/10/30">
+                    <div className="bg-white rounded-xl p-3 sm:p-4 flex items-center justify-center">
+                      <div className="relative w-full max-w-64 aspect-square bg-gray-100 rounded-xl flex items-center justify-center border-4 border-aubergine/20 ring-1 ring-aubergine/10/30">
                         <Image
                           src={
                             eventTitle.toLowerCase().includes("photography") ||
@@ -342,7 +343,7 @@ export default function PaymentModal({
                 </div>
 
                 {/* Form Section - appears first on mobile (order-1), second on desktop (lg:order-2) */}
-                <div className="space-y-4 order-1 lg:order-2">
+                <div className="min-w-0 space-y-4 order-1 lg:order-2">
                   <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Name */}
                     <div>
@@ -463,7 +464,7 @@ export default function PaymentModal({
                       <label className="block text-sm font-bold text-gray-900 mb-2">
                         Campus Ambassador Referral Code (Optional)
                       </label>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <input
                           type="text"
                           value={formData.referralCode}
@@ -476,7 +477,7 @@ export default function PaymentModal({
                               setReferralCheck({ status: "idle" });
                             }
                           }}
-                          className="flex-1 px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium uppercase tracking-wider ring-1 ring-transparent focus:ring-aubergine/15"
+                          className="w-full min-w-0 sm:flex-1 px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:border-aubergine/40 focus:bg-white transition-all outline-none font-medium uppercase tracking-wider ring-1 ring-transparent focus:ring-aubergine/15"
                           placeholder="e.g. SAH27-CGC-1234"
                           disabled={isLoading}
                         />
@@ -488,7 +489,7 @@ export default function PaymentModal({
                             !formData.referralCode.trim() ||
                             referralCheck.status === "checking"
                           }
-                          className="px-4 py-3 rounded-xl bg-aubergine/10 text-aubergine font-bold text-sm hover:bg-aubergine/20 disabled:opacity-50 transition-colors shrink-0"
+                          className="w-full sm:w-auto px-4 py-3 rounded-xl bg-aubergine/10 text-aubergine font-bold text-sm hover:bg-aubergine/20 disabled:opacity-50 transition-colors shrink-0"
                         >
                           {referralCheck.status === "checking"
                             ? "Checking..."
@@ -558,7 +559,7 @@ export default function PaymentModal({
                         />
                         <label
                           htmlFor="payment-screenshot"
-                          className="flex flex-col items-center justify-center w-full h-32 px-4 py-6 bg-gray-50 border-2 border-gray-200 border-dashed rounded-xl cursor-pointer hover:bg-gray-100 transition-colors"
+                          className="flex flex-col items-center justify-center w-full min-h-32 px-4 py-6 bg-gray-50 border-2 border-gray-200 border-dashed rounded-xl cursor-pointer hover:bg-gray-100 transition-colors text-center"
                         >
                           <svg
                             className="w-8 h-8 text-gray-400 mb-2"
@@ -573,7 +574,7 @@ export default function PaymentModal({
                               d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
                             />
                           </svg>
-                          <p className="text-sm text-gray-600 font-medium">
+                          <p className="text-sm text-gray-600 font-medium break-all max-w-full">
                             {paymentScreenshot
                               ? paymentScreenshot.name
                               : "Click to upload payment screenshot"}
@@ -610,7 +611,7 @@ export default function PaymentModal({
                 <button
                   onClick={handleSubmit}
                   disabled={isLoading}
-                  className="w-full bg-mint hover:bg-mint-hover text-aubergine font-bold py-4 rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group ring-1 ring-white/20"
+                  className="w-full bg-mint hover:bg-mint-hover text-aubergine font-bold py-3.5 sm:py-4 rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group ring-1 ring-white/20"
                 >
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     {isLoading ? (
