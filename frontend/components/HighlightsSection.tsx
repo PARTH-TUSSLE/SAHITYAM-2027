@@ -10,6 +10,16 @@ type GalleryYear = "2026" | "2025";
 export default function HighlightsSection() {
   const [activeYear, setActiveYear] = useState<GalleryYear>("2026");
   const [selectedItem, setSelectedItem] = useState<HighlightItem | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Smaller cards and tighter rows on mobile viewports
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const filteredItems = useMemo(() => {
     return HIGHLIGHTS_DATA.filter((item) => item.year === activeYear);
@@ -136,22 +146,22 @@ export default function HighlightsSection() {
       </div>
 
       {/* Full-Width 3-Row Alternating Curved Carousel */}
-      <div className="w-full space-y-2 sm:space-y-4">
+      <div className="w-full space-y-0 sm:space-y-4">
         {carouselRows.map((row) => (
           <CurvedCarousel
             key={`${activeYear}-${row.id}`}
             items={row.items}
-            curve={0.42}
+            curve={isMobile ? 0.17 : 0.42}
             autoplay={true}
             speed={row.speed}
             direction={row.direction}
             showCaptions={true}
             showNumbers={false}
-            cardWidth={290}
-            cardHeight={390}
-            gap={34}
-            radius={18}
-            height={530}
+            cardWidth={isMobile ? 210 : 290}
+            cardHeight={isMobile ? 280 : 390}
+            gap={isMobile ? 14 : 34}
+            radius={isMobile ? 14 : 18}
+            height={isMobile ? 300 : 530}
             onItemClick={handleItemClick}
           />
         ))}

@@ -258,10 +258,12 @@ export default function CurvedCarousel({
 
   const instructionsId = React.useId();
 
+  // Reserve only the vertical arc drop (lift) so rows can sit close together
+  const liftCap = clamp(curve, 0, 1.5) * 110;
   const scale = Math.min(
     1,
     Math.max(120, size.width * 0.68) / Math.max(1, cardWidth),
-    Math.max(140, size.height - 130) / Math.max(1, cardHeight)
+    Math.max(140, size.height - 2 * liftCap) / Math.max(1, cardHeight)
   );
   const w = Math.max(80, cardWidth * scale);
   const h = Math.max(90, cardHeight * scale);
