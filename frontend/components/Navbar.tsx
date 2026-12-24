@@ -25,6 +25,7 @@ const EASE_OUT = "ease-[var(--ease-out-emil)]";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hasPlayedSheen, setHasPlayedSheen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [indicator, setIndicator] = useState({
     left: 0,
@@ -37,6 +38,9 @@ export default function Navbar() {
 
   const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const linksBarRef = useRef<HTMLDivElement | null>(null);
+  const isScrolledRef = useRef(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuPanelRef = useRef<HTMLDivElement | null>(null);
 
   const isActive = useCallback(
     (href: string) =>
@@ -46,13 +50,53 @@ export default function Navbar() {
 
   const activeIndex = NAV_LINKS.findIndex((link) => isActive(link.href));
 
-  // Scroll state: pill materialises after a small scroll
+  // Scroll state: pill materialises after a small scroll.
+  // Two thresholds add hysteresis so bounce near the top does not flip the state.
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 8);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const next = isScrolledRef.current ? y > 6 : y > 16;
+      if (next !== isScrolledRef.current) {
+        isScrolledRef.current = next;
+        setIsScrolled(next);
+      }
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Play the sheen sweep only the first time the bar turns into a pill
+  useEffect(() => {
+    if (!isScrolled || hasPlayedSheen) return;
+    const timer = window.setTimeout(() => setHasPlayedSheen(true), 800);
+    return () => window.clearTimeout(timer);
+  }, [isScrolled, hasPlayedSheen]);
+
+  // Lock page scroll while the mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [mobileMenuOpen]);
+
+  // Move focus into the open menu; give it back to the button on close
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const panel = menuPanelRef.current;
+    const focusTimer = window.setTimeout(() => {
+      panel?.querySelector<HTMLElement>("a, button")?.focus();
+    }, 60);
+    return () => {
+      window.clearTimeout(focusTimer);
+      if (panel?.contains(document.activeElement)) {
+        menuButtonRef.current?.focus();
+      }
+    };
+  }, [mobileMenuOpen]);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -167,7 +211,7 @@ export default function Navbar() {
           >
             <span
               className={`absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent ${
-                isScrolled ? "animate-nav-sheen" : "opacity-0"
+                isScrolled && !hasPlayedSheen ? "animate-nav-sheen" : "opacity-0"
               }`}
             />
           </span>
@@ -298,6 +342,7 @@ export default function Navbar() {
 
             {/* Mobile menu button: two lines that morph into an X */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -323,6 +368,7 @@ export default function Navbar() {
 
         {/* Mobile menu panel */}
         <div
+          ref={menuPanelRef}
           id="mobile-menu"
           data-open={mobileMenuOpen}
           inert={!mobileMenuOpen}
