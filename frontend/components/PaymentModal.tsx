@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import PremiumSpinner from "./PremiumSpinner";
@@ -56,6 +56,8 @@ export default function PaymentModal({
   const [paymentScreenshot, setPaymentScreenshot] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   // Update email and mobile when user data changes or modal opens
   useEffect(() => {
@@ -159,20 +161,28 @@ export default function PaymentModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateForm()) {
-      const paymentData: PaymentData = {
-        eventId: "", // This will be set by the parent component
-        name: formData.name,
-        email: formData.email,
-        mobileNumber: formData.mobileNumber,
-        college: formData.college,
-        state: formData.state,
-        transactionId: formData.transactionId,
-        referralCode: formData.referralCode.trim().toUpperCase() || undefined,
-        paymentScreenshot,
-      };
-      onSubmit(paymentData);
+    if (!validateForm()) {
+      // Bring the first problem into view, even when the submit button is far below it
+      window.requestAnimationFrame(() => {
+        const firstError = formRef.current?.querySelector<HTMLElement>(
+          "[data-field-error]"
+        );
+        firstError?.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+      return;
     }
+    const paymentData: PaymentData = {
+      eventId: "", // This will be set by the parent component
+      name: formData.name,
+      email: formData.email,
+      mobileNumber: formData.mobileNumber,
+      college: formData.college,
+      state: formData.state,
+      transactionId: formData.transactionId,
+      referralCode: formData.referralCode.trim().toUpperCase() || undefined,
+      paymentScreenshot,
+    };
+    onSubmit(paymentData);
   };
 
   const handleClose = () => {
@@ -194,6 +204,57 @@ export default function PaymentModal({
     }
   };
 
+  const handleCloseRef = useRef(handleClose);
+  handleCloseRef.current = handleClose;
+
+  // Release the object URL when the preview changes or the modal unmounts
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  // Escape closes, page scroll locks, and focus stays inside the dialog
+  useEffect(() => {
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => dialog?.focus(), 30);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        // handleClose itself ignores the call while loading
+        handleCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab" || !dialog) return;
+      const focusable = dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialog)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  const hasErrors = Object.values(errors).some(Boolean);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -202,6 +263,11 @@ export default function PaymentModal({
           onClick={handleClose}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="payment-modal-title"
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -232,7 +298,10 @@ export default function PaymentModal({
                   />
                 </svg>
               </button>
-              <h2 className="text-2xl sm:text-3xl font-black text-aubergine pb-1 leading-tight">
+              <h2
+                id="payment-modal-title"
+                className="text-2xl sm:text-3xl font-black text-aubergine pb-1 leading-tight"
+              >
                 Complete Registration
               </h2>
               <p className="text-gray-700 mt-2 font-medium break-words">
@@ -344,7 +413,12 @@ export default function PaymentModal({
 
                 {/* Form Section - appears first on mobile (order-1), second on desktop (lg:order-2) */}
                 <div className="min-w-0 space-y-4 order-1 lg:order-2">
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form
+                    ref={formRef}
+                    id="registration-form"
+                    onSubmit={handleSubmit}
+                    className="space-y-4"
+                  >
                     {/* Name */}
                     <div>
                       <label className="block text-sm font-bold text-gray-900 mb-2">
@@ -361,7 +435,7 @@ export default function PaymentModal({
                         disabled={isLoading}
                       />
                       {errors.name && (
-                        <p className="text-red-500 text-sm mt-1">
+                        <p className="text-red-500 text-sm mt-1" data-field-error>
                           {errors.name}
                         </p>
                       )}
@@ -383,7 +457,7 @@ export default function PaymentModal({
                         placeholder="your@email.com"
                       />
                       {errors.email && (
-                        <p className="text-red-500 text-sm mt-1">
+                        <p className="text-red-500 text-sm mt-1" data-field-error>
                           {errors.email}
                         </p>
                       )}
@@ -409,7 +483,7 @@ export default function PaymentModal({
                         }
                       />
                       {errors.mobileNumber && (
-                        <p className="text-red-500 text-sm mt-1">
+                        <p className="text-red-500 text-sm mt-1" data-field-error>
                           {errors.mobileNumber}
                         </p>
                       )}
@@ -431,7 +505,7 @@ export default function PaymentModal({
                         disabled={isLoading}
                       />
                       {errors.college && (
-                        <p className="text-red-500 text-sm mt-1">
+                        <p className="text-red-500 text-sm mt-1" data-field-error>
                           {errors.college}
                         </p>
                       )}
@@ -453,7 +527,7 @@ export default function PaymentModal({
                         disabled={isLoading}
                       />
                       {errors.state && (
-                        <p className="text-red-500 text-sm mt-1">
+                        <p className="text-red-500 text-sm mt-1" data-field-error>
                           {errors.state}
                         </p>
                       )}
@@ -502,7 +576,10 @@ export default function PaymentModal({
                         </p>
                       )}
                       {referralCheck.status === "invalid" && (
-                        <p className="text-red-500 text-xs font-semibold mt-1.5">
+                        <p
+                          className="text-red-500 text-xs font-semibold mt-1.5"
+                          data-field-error
+                        >
                           {referralCheck.message}
                         </p>
                       )}
@@ -585,7 +662,7 @@ export default function PaymentModal({
                         </label>
                       </div>
                       {errors.screenshot && (
-                        <p className="text-red-500 text-sm mt-1">
+                        <p className="text-red-500 text-sm mt-1" data-field-error>
                           {errors.screenshot}
                         </p>
                       )}
@@ -608,8 +685,17 @@ export default function PaymentModal({
 
               {/* Submit Button - Appears at the bottom after both sections */}
               <div className="mt-6">
+                {hasErrors && (
+                  <p
+                    role="alert"
+                    className="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600"
+                  >
+                    Please fix the highlighted fields above before submitting.
+                  </p>
+                )}
                 <button
-                  onClick={handleSubmit}
+                  type="submit"
+                  form="registration-form"
                   disabled={isLoading}
                   className="w-full bg-mint hover:bg-mint-hover text-aubergine font-bold py-3.5 sm:py-4 rounded-xl shadow-lg shadow-mint/30 hover:shadow-xl hover:shadow-mint/40 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group ring-1 ring-white/20"
                 >
