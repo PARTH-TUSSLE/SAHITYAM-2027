@@ -13,6 +13,8 @@
   --color-mint-hover: #B2D600;
   --ease-out-emil: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-emil: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 
   --background: var(--color-buttercream);
   --foreground: var(--color-aubergine);
@@ -218,6 +220,25 @@ html {
   to {
     transform: translateX(0);
   }
+}
+
+/* Navbar pill switch: one soft light sweep when the bar becomes a pill */
+@keyframes nav-sheen {
+  0% {
+    transform: translateX(0) skewX(-12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(480%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+.animate-nav-sheen {
+  animation: nav-sheen 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 .animate-scroll-left {
