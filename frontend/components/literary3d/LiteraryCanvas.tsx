@@ -58,6 +58,15 @@ export default function LiteraryCanvas({
       return;
     }
 
+    const isLowPowerDevice =
+      window.innerWidth < 768 ||
+      (typeof navigator !== "undefined" &&
+        navigator.hardwareConcurrency !== undefined &&
+        navigator.hardwareConcurrency <= 4);
+
+    // Lower pixel density and shadow resolution on phones and weak CPUs
+    const maxDpr = isLowPowerDevice ? 1.5 : 2.5;
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -69,14 +78,6 @@ export default function LiteraryCanvas({
       onWebGLUnavailable();
       return;
     }
-
-    const isLowPowerDevice =
-      window.innerWidth < 768 ||
-      (typeof navigator !== "undefined" &&
-        navigator.hardwareConcurrency !== undefined &&
-        navigator.hardwareConcurrency <= 4);
-
-    const maxDpr = 2.5;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -124,7 +125,7 @@ export default function LiteraryCanvas({
     const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.35);
     keyLight.position.set(4.5, 6.8, 4.8);
     keyLight.castShadow = true;
-    const shadowSize = 2048;
+    const shadowSize = isLowPowerDevice ? 1024 : 2048;
     keyLight.shadow.mapSize.set(shadowSize, shadowSize);
     keyLight.shadow.camera.left = -4.5;
     keyLight.shadow.camera.right = 4.5;
@@ -220,6 +221,19 @@ export default function LiteraryCanvas({
     };
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
+    // Pause rendering when the hero is scrolled out of view
+    const inViewRef = { current: true };
+    let visibilityObserver: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          inViewRef.current = entries[0]?.isIntersecting ?? true;
+        },
+        { rootMargin: "120px" }
+      );
+      visibilityObserver.observe(host);
+    }
+
     // Pre-allocated math objects for zero-GC animation loop
     const camTarget = new THREE.Vector3();
     const quillAssembledPos = new THREE.Vector3(1.86, 0.36, 0.52);
@@ -244,6 +258,9 @@ export default function LiteraryCanvas({
       const nowMs = performance.now();
       const rawDt = (nowMs - lastTimeMs) / 1000;
       lastTimeMs = nowMs;
+      // Skip all work while the hero is off screen; lastTimeMs is already
+      // refreshed so the next visible frame has a small delta.
+      if (!inViewRef.current) return;
       const dt = isTabVisible ? Math.min(rawDt, 0.05) : 0;
       const isReduced = reducedMotionRef.current;
 
@@ -493,7 +510,7 @@ export default function LiteraryCanvas({
       // On portrait mobile, look slightly lower at start (p=0) so the book sits cleanly
       // between the header and timer/buttons; then center smoothly as the user scrolls
       // into Phase 2 and toward the next section so there is no trailing empty gap.
-      const startOffset = isPortraitMobile ? -0.36 : 0.12;
+      const startOffset = isPortraitMobile ? -0.22 : 0.12;
       const mobileSettledTargetY = lerp(startOffset, 0.18, clamp01(p * 1.4));
       const targetY = isPortraitMobile
         ? lerp(mobileSettledTargetY, 0.08, camEnv * motionScale)
@@ -510,6 +527,7 @@ export default function LiteraryCanvas({
     return () => {
       renderer.setAnimationLoop(null);
       resizeObserver.disconnect();
+      visibilityObserver?.disconnect();
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
